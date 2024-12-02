@@ -34,33 +34,33 @@ DingoAdm 主要用于快速部署和运维[DingoFS](https://github.com/dingodb/d
 整体设计
 ===
 
-![dingoadm.jpg](image/dingoadm.png)
+<image src="image/dingoadm.png" style="zoom: 50%; display: block; margin: 0 auto;">
 
 安装目录
 ---
 
-为实现多用户管理，DingoAdm 默认安装在当前用户主目录下的 `.curveadm` 目录，其所有文件都保存在该目录下，包括：
+为实现多用户管理，DingoAdm 默认安装在当前用户主目录下的 `.dingoadm` 目录，其所有文件都保存在该目录下，包括：
 
 | 文件             | 说明                                                                                                        |
 | :---             | :---                                                                                                        |
 | bin/dingoadm     | 二进制文件                                                                                                  |
-| curveadm.cfg     | DingoAdm 配置文件，可配置日志等级、SSH 连接超时时间、sudo 权限等                                            |
+| dingoadm.cfg     | DingoAdm 配置文件，可配置日志等级、SSH 连接超时时间、sudo 权限等                                            |
 | CHANGELOG        | 当前版本的更新日志                                                                                          |
-| data/curveadm.db | [SQLite][sqlite] 数据库文件，所有持久化数据都保存在该文件中，包括集群名、集群拓扑、每个服务对应的容器 ID 等 |
+| data/dingoadm.db | [SQLite][sqlite] 数据库文件，所有持久化数据都保存在该文件中，包括集群名、集群拓扑、每个服务对应的容器 ID 等 |
 | logs             | 日志目录，每执行一次命令都将会产生一个日志文件，并保存在该目录下                                            |
 | temp             | 临时文件目录                                                                                                |
 
 ```shell
-/home/dingo/.curveadm
+/home/dingo/.dingoadm
 ├── bin
 │   └── dingoadm
 ├── CHANGELOG
-├── curveadm.cfg
+├── dingoadm.cfg
 ├── data
-│   └── curveadm.db
+│   └── dingoadm.db
 ├── logs
-│   ├── curveadm-2022-01-17_17-07-57.log
-│   └── curveadm-2022-01-17_17-08-33.log
+│   ├── dingoadm-2022-01-17_17-07-57.log
+│   └── dingoadm-2022-01-17_17-08-33.log
 └── temp
 ```
 

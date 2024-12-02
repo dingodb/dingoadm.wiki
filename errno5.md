@@ -87,7 +87,7 @@ global:
 示例：
 
 ```yaml
-kind: curvefs
+kind: dingofs
 global:
   log_dir: /curvefs/logs/${service_role}  # 正确
   data_dir: ~/data/${service_role}        # 错误
@@ -426,7 +426,7 @@ snapshotclone_services:
 > 该拓扑文件中存在 3 个 metaserver 服务实例
 
 ```yaml
-kind: curvefs
+kind: dingofs
 global:
   variable:
     machine1: server-host1
@@ -451,7 +451,7 @@ metaserver_services:
 > 该拓扑文件中只存在 2 个 metaserver 服务实例
 
 ```yaml
-kind: curvefs
+kind: dingofs
 global:
   variable:
     machine1: server-host1
@@ -704,7 +704,7 @@ snapshotclone_services:
 > 该拓扑文件中存在 3 个 metaserver 服务实例，并且拥有 server-host{1,2,3} 3 台主机
 
 ```yaml
-kind: curvefs
+kind: dingofs
 global:
   variable:
     machine1: server-host1
@@ -998,7 +998,7 @@ $ curveadm commit topology.yaml
 client.yaml 示例：
 
 ```yaml
-kind: curvefs
+kind: dingofs
 s3.ak: 0123456789abcdefghijklmnopqrstuv
 s3.sk: abcdefghijklmnopqrstuv0123456789
 s3.endpoint: nos-eastchina1.126.net
@@ -1017,7 +1017,7 @@ s3.bucket_name: curve
 client.yaml 示例：
 
 ```yaml
-kind: curvefs
+kind: dingofs
 s3.ak: 0123456789abcdefghijklmnopqrstuv
 s3.sk: abcdefghijklmnopqrstuv0123456789
 s3.endpoint: nos-eastchina1.126.net
@@ -1036,7 +1036,7 @@ s3.bucket_name: curve
 client.yaml 示例：
 
 ```yaml
-kind: curvefs
+kind: dingofs
 s3.ak: 0123456789abcdefghijklmnopqrstuv
 s3.sk: abcdefghijklmnopqrstuv0123456789
 s3.endpoint: nos-eastchina1.126.net
@@ -1055,7 +1055,7 @@ s3.bucket_name: curve
 client.yaml 示例：
 
 ```yaml
-kind: curvefs
+kind: dingofs
 s3.ak: 0123456789abcdefghijklmnopqrstuv
 s3.sk: abcdefghijklmnopqrstuv0123456789
 s3.endpoint: nos-eastchina1.126.net

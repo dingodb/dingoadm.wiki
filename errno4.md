@@ -10,22 +10,22 @@
 显示当前已导入主机列表
 
 ```shell
-$ curveadm hosts ls
+$ dingoadm hosts ls
 ```
 
 ```shell
 Host          Hostname  User   Port  Private Key File         Forward Agent  Become User  Labels
 ----          --------  ----   ----  ----------------         -------------  -----------  ------
-server-host1  10.0.1.1  curve  22    /home/curve/.ssh/id_rsa  N              -            -
-server-host2  10.0.1.2  curve  22    /home/curve/.ssh/id_rsa  N              -            -
-server-host3  10.0.1.3  curve  22    /home/curve/.ssh/id_rsa  N              -            -
-client-host   10.0.1.4  curve  22    /home/curve/.ssh/id_rsa  Y              admin        client
+server-host1  10.0.1.1  dingo  22    /home/dingo/.ssh/id_rsa  N              -            -
+server-host2  10.0.1.2  dingo  22    /home/dingo/.ssh/id_rsa  N              -            -
+server-host3  10.0.1.3  dingo  22    /home/dingo/.ssh/id_rsa  N              -            -
+client-host   10.0.1.4  dingo  22    /home/dingo/.ssh/id_rsa  Y              admin        client
 ```
 
 配置文件中使用主机示例：
 
 ```yaml
-kind: curvefs
+kind: dingofs
 global:
   variable:
     machine1: server-host1  # 正确，server-host1 主机已被导入
@@ -38,8 +38,8 @@ global:
 命令行中使用主机示例：
 
 ```shell
-$ curveadm mount /fs1 /mnt/test1 --host client-host   # 正确，client-host 主机已被导入
-$ curveadm mount /fs1 /mnt/test1 --host client-host2  # 错误，client-host2 主机未被导入
+$ dingoadm mount /fs1 /mnt/test1 --host client-host   # 正确，client-host 主机已被导入
+$ dingoadm mount /fs1 /mnt/test1 --host client-host2  # 错误，client-host2 主机未被导入
 ```
 
 ## 410001
@@ -54,12 +54,12 @@ $ curveadm mount /fs1 /mnt/test1 --host client-host2  # 错误，client-host2 �
 
 ##### 1. 添加 'my-cluster' 集群，并指定集群拓扑文件
 ```shell
-$ curveadm cluster add my-cluster -f topology.yaml
+$ dingoadm cluster add my-cluster -f topology.yaml
 ```
 
 ##### 2. 切换 'my-cluster' 集群为当前管理集群
 ```shell
-$ curveadm cluster checkout my-cluster
+$ dingoadm cluster checkout my-cluster
 ```
 
 ## 410002
@@ -146,7 +146,7 @@ disk:
 
 * [提交 issue][issue]
 
-* 添加 `opencurve_bot` 微信号，进入微信群
+* 添加 `opendingo_bot` 微信号，进入微信群
 
 
 
@@ -156,7 +156,7 @@ disk:
 
 **描述：** 集群已存在
 
-**如何解决：** 用户在新增集群时，指定的集群名已经存在。用户可通过 `curveadm cluster ls` 查看已经存在的集群列表，并指定一个未存在的集群名进行添加
+**如何解决：** 用户在新增集群时，指定的集群名已经存在。用户可通过 `dingoadm cluster ls` 查看已经存在的集群列表，并指定一个未存在的集群名进行添加
 
 ## 410010
 
@@ -164,7 +164,7 @@ disk:
 
 **描述：** 未找到指定集群
 
-**如何解决：** 用户在切换集群、删除集群等操作时需确保指定的集群已存在，用户可通过 `curveadm cluster ls` 查看已存在的集群列表
+**如何解决：** 用户在切换集群、删除集群等操作时需确保指定的集群已存在，用户可通过 `dingoadm cluster ls` 查看已存在的集群列表
 
 ## 410011
 
@@ -178,14 +178,14 @@ disk:
 
 #### 1. 清理集群服务
 ```shell
-$ curveadm stop
-$ curveadm clean
+$ dingoadm stop
+$ dingoadm clean
 ```
 
 #### 2. 删除集群
 
 ```shell
-$ curveadm cluster rm my-cluster
+$ dingoadm cluster rm my-cluster
 ```
 
 ## 410012
@@ -198,7 +198,7 @@ $ curveadm cluster rm my-cluster
 
 * [提交 issue][issue]
 
-* 添加 `opencurve_bot` 微信号，进入微信群
+* 添加 `opendingo_bot` 微信号，进入微信群
 
 
 
@@ -212,7 +212,7 @@ $ curveadm cluster rm my-cluster
 
 * [提交 issue][issue]
 
-* 添加 `opencurve_bot` 微信号，进入微信群
+* 添加 `opendingo_bot` 微信号，进入微信群
 
 
 
@@ -228,7 +228,7 @@ $ curveadm cluster rm my-cluster
 示例：
 
 ```shell
-$ curveadm deploy -k
+$ dingoadm deploy -k
 ```
 
 部署命令为幂等操作，可重复使用
@@ -239,19 +239,19 @@ $ curveadm deploy -k
 
 **描述：** 服务对应的容器处于不正常状态
 
-**如何解决：** 用户可通过错误线索来锁定哪个服务容器处于不正常状态，并查看该服务对应的日志来排除相应的问题来使服务恢复正常。服务对应的日志目录可通过 `curveadm status -v` 命令来查看
+**如何解决：** 用户可通过错误线索来锁定哪个服务容器处于不正常状态，并查看该服务对应的日志来排除相应的问题来使服务恢复正常。服务对应的日志目录可通过 `dingoadm status -v` 命令来查看
 
 示例：
 
 ```shell
-$ curveadm status -v
+$ dingoadm status -v
 ```
 
 ```shell
 Get Service Status: [OK]
 
 cluster name      : my-cluster
-cluster kind      : curvefs
+cluster kind      : dingofs
 cluster mds addr  : 10.0.1.1:6700,10.0.1.2:6700,10.0.1.3:6700
 cluster mds leader: 10.0.1.1:6700 / 6d7a415caf90
 
@@ -278,7 +278,7 @@ c81fa5a0c805  metaserver  debian10-002  1/1       9c6d16f787c0  Up 29 hours  680
 
 * [提交 issue][issue]
 
-* 添加 `opencurve_bot` 微信号，进入微信群
+* 添加 `opendingo_bot` 微信号，进入微信群
 
 
 
@@ -288,19 +288,19 @@ c81fa5a0c805  metaserver  debian10-002  1/1       9c6d16f787c0  Up 29 hours  680
 
 **描述：** 等待 mds 服务选主成功超时
 
-**如何解决：** 在创建集群物理池、逻辑池时需要等待 mds 选主成功之后才能执行，目前我们最长等待 20 秒。用户可通过 `curveadm status` 确定成功选主后再重新执行一下部署操作即可。若 mds 长时间未选主，有可能是 etcd 或 mds 服务出现异常，用户需根据服务日志来进一步排查问题
+**如何解决：** 在创建集群物理池、逻辑池时需要等待 mds 选主成功之后才能执行，目前我们最长等待 20 秒。用户可通过 `dingoadm status` 确定成功选主后再重新执行一下部署操作即可。若 mds 长时间未选主，有可能是 etcd 或 mds 服务出现异常，用户需根据服务日志来进一步排查问题
 
 示例：
 
 ```shell
-$ curveadm status -v
+$ dingoadm status -v
 ```
 
 ```shell
 Get Service Status: [OK]
 
 cluster name      : my-cluster
-cluster kind      : curvefs
+cluster kind      : dingofs
 cluster mds addr  : 10.0.1.1:6700,10.0.1.2:6700,10.0.1.3:6700
 cluster mds leader: 10.0.1.1:6700 / 6d7a415caf90  # 此时代表 mds 服务已成功选主
 
@@ -335,7 +335,7 @@ c81fa5a0c805  metaserver  debian10-002  1/1       9c6d16f787c0  Up 29 hours  680
 
 * [提交 issue][issue]
 
-* 添加 `opencurve_bot` 微信号，进入微信群
+* 添加 `opendingo_bot` 微信号，进入微信群
 
 
 
@@ -361,10 +361,10 @@ c81fa5a0c805  metaserver  debian10-002  1/1       9c6d16f787c0  Up 29 hours  680
 
 **描述：** 未找到 ID 对应的客户端
 
-**如何解决：** 用户在使用 `support` 命令上报服务、客户端相关日志时，通过 `-c` 命令指定客户端 ID，用户需确保该 ID 对应的客户端存在。用户可通过 `curveadm client status` 获取客户端 ID
+**如何解决：** 用户在使用 `support` 命令上报服务、客户端相关日志时，通过 `-c` 命令指定客户端 ID，用户需确保该 ID 对应的客户端存在。用户可通过 `dingoadm client status` 获取客户端 ID
 
 ```shell
-$ curveadm client status
+$ dingoadm client status
 ```
 
 ```shell
@@ -372,14 +372,14 @@ Get Client Status: [OK]
 
 Id            Kind     Host          Container Id  Status       Aux Info
 --            ----     ----          ------------  ------       --------
-362d538778ad  curvebs  client-host1  cfa00fd01ae8  Up 36 hours  {"user":"curve","volume":"/test1"}
-b0d56cfaad14  curvebs  client-host2  c0301eff2af0  Up 36 hours  {"user":"curve","volume":"/test2"}
-c700e1f6acab  curvebs  client-host3  52554173a54f  Up 36 hours  {"user":"curve","volume":"/test3"}
+362d538778ad  dingobs  client-host1  cfa00fd01ae8  Up 36 hours  {"user":"dingo","volume":"/test1"}
+b0d56cfaad14  dingobs  client-host2  c0301eff2af0  Up 36 hours  {"user":"dingo","volume":"/test2"}
+c700e1f6acab  dingobs  client-host3  52554173a54f  Up 36 hours  {"user":"dingo","volume":"/test3"}
 ```
 
 ## 420000
 
-**类别：** [通用逻辑][common-logic]、[CurveBS 客户端相关][curvebs-client-logic]
+**类别：** [通用逻辑][common-logic]、[CurveBS 客户端相关][dingobs-client-logic]
 
 **描述：** 卷已被映射
 
@@ -387,7 +387,7 @@ c700e1f6acab  curvebs  client-host3  52554173a54f  Up 36 hours  {"user":"curve",
 
 ## 420001
 
-**类别：** [通用逻辑][common-logic]、[CurveBS 客户端相关][curvebs-client-logic]
+**类别：** [通用逻辑][common-logic]、[CurveBS 客户端相关][dingobs-client-logic]
 
 **描述：** 卷对应的容器丢失
 
@@ -395,15 +395,15 @@ c700e1f6acab  curvebs  client-host3  52554173a54f  Up 36 hours  {"user":"curve",
 
 ## 420002
 
-**类别：** [通用逻辑][common-logic]、[CurveBS 客户端相关][curvebs-client-logic]
+**类别：** [通用逻辑][common-logic]、[CurveBS 客户端相关][dingobs-client-logic]
 
 **描述：** 卷对应的容器处于不正常状态
 
-**如何解决：** 用户可通过查看该卷所对应的客户端日志文件来排查问题。客户端日志文件位于客户端配置文件 `client.yaml` 中 `log_dir` 指定的目录中，**特别需要注意的是**，若用户未配置该配置项，日志默认保存在 docker 容器内 `/curvebs/nebd/logs` 目录下，用户可通过 `docker cp` 命令将容器内的日志目录拷贝出来
+**如何解决：** 用户可通过查看该卷所对应的客户端日志文件来排查问题。客户端日志文件位于客户端配置文件 `client.yaml` 中 `log_dir` 指定的目录中，**特别需要注意的是**，若用户未配置该配置项，日志默认保存在 docker 容器内 `/dingobs/nebd/logs` 目录下，用户可通过 `docker cp` 命令将容器内的日志目录拷贝出来
 
 ## 420003
 
-**类别：** [通用逻辑][common-logic]、[CurveBS 客户端相关][curvebs-client-logic]
+**类别：** [通用逻辑][common-logic]、[CurveBS 客户端相关][dingobs-client-logic]
 
 **描述：** 创建卷失败
 
@@ -411,7 +411,7 @@ c700e1f6acab  curvebs  client-host3  52554173a54f  Up 36 hours  {"user":"curve",
 
 ## 420004
 
-**类别：** [通用逻辑][common-logic]、[CurveBS 客户端相关][curvebs-client-logic]
+**类别：** [通用逻辑][common-logic]、[CurveBS 客户端相关][dingobs-client-logic]
 
 **描述：** 映射卷为 nbd 设备失败
 
@@ -419,7 +419,7 @@ c700e1f6acab  curvebs  client-host3  52554173a54f  Up 36 hours  {"user":"curve",
 
 ## 420005
 
-**类别：** [通用逻辑][common-logic]、[CurveBS 客户端相关][curvebs-client-logic]
+**类别：** [通用逻辑][common-logic]、[CurveBS 客户端相关][dingobs-client-logic]
 
 **描述：** 解码卷的部署信息失败
 
@@ -427,13 +427,13 @@ c700e1f6acab  curvebs  client-host3  52554173a54f  Up 36 hours  {"user":"curve",
 
 * [提交 issue][issue]
 
-* 添加 `opencurve_bot` 微信号，进入微信群
+* 添加 `opendingo_bot` 微信号，进入微信群
 
 
 
 ## 420006
 
-**类别：** [通用逻辑][common-logic]、[CurveBS 客户端相关][curvebs-client-logic]
+**类别：** [通用逻辑][common-logic]、[CurveBS 客户端相关][dingobs-client-logic]
 
 **描述：** 取消 CurveBS 卷映射失败
 
@@ -441,7 +441,7 @@ c700e1f6acab  curvebs  client-host3  52554173a54f  Up 36 hours  {"user":"curve",
 
 ## 420007
 
-**类别：** [通用逻辑][common-logic]、[CurveBS 客户端相关][curvebs-client-logic]
+**类别：** [通用逻辑][common-logic]、[CurveBS 客户端相关][dingobs-client-logic]
 
 **描述：** 已存在的 target 守护进程异常
 
@@ -449,15 +449,15 @@ c700e1f6acab  curvebs  client-host3  52554173a54f  Up 36 hours  {"user":"curve",
 
 ## 420008
 
-**类别：** [通用逻辑][common-logic]、[CurveBS 客户端相关][curvebs-client-logic]
+**类别：** [通用逻辑][common-logic]、[CurveBS 客户端相关][dingobs-client-logic]
 
 **描述：** target 守护进程异常
 
-**如何解决：** 用户需要通过 `docker logs` 命令查看该主机上 target 守护进程容器的相关日志来排查问题，target 守护进程的容器名为 `curvebs-target-deamon`
+**如何解决：** 用户需要通过 `docker logs` 命令查看该主机上 target 守护进程容器的相关日志来排查问题，target 守护进程的容器名为 `dingobs-target-deamon`
 
 ## 420009
 
-**类别：** [通用逻辑][common-logic]、[CurveBS 客户端相关][curvebs-client-logic]
+**类别：** [通用逻辑][common-logic]、[CurveBS 客户端相关][dingobs-client-logic]
 
 **描述：** 因为客户端认证失败导致创建卷失败
 
@@ -465,15 +465,15 @@ c700e1f6acab  curvebs  client-host3  52554173a54f  Up 36 hours  {"user":"curve",
 
 ## 430000
 
-**类别：** [通用逻辑][common-logic]、[CurveFS 客户端相关][curvefs-client-logic]
+**类别：** [通用逻辑][common-logic]、[CurveFS 客户端相关][dingofs-client-logic]
 
 **描述：** 主机上的路径已被挂载
 
-**如何解决：** 用户需通过 `curveadm umount` 命令卸载该挂载点后，再进行重新挂载，详见[卸载文件系统][umount]
+**如何解决：** 用户需通过 `dingoadm umount` 命令卸载该挂载点后，再进行重新挂载，详见[卸载文件系统][umount]
 
 ## 430001
 
-**类别：** [通用逻辑][common-logic]、[CurveFS 客户端相关][curvefs-client-logic]
+**类别：** [通用逻辑][common-logic]、[CurveFS 客户端相关][dingofs-client-logic]
 
 **描述：** 创建文件系统失败
 
@@ -481,7 +481,7 @@ c700e1f6acab  curvebs  client-host3  52554173a54f  Up 36 hours  {"user":"curve",
 
 ## 430002
 
-**类别：** [通用逻辑][common-logic]、[CurveFS 客户端相关][curvefs-client-logic]
+**类别：** [通用逻辑][common-logic]、[CurveFS 客户端相关][dingofs-client-logic]
 
 **描述：** 挂载 CurveFS 文件系统失败
 
@@ -489,7 +489,7 @@ c700e1f6acab  curvebs  client-host3  52554173a54f  Up 36 hours  {"user":"curve",
 
 ## 430003
 
-**类别：** [通用逻辑][common-logic]、[CurveFS 客户端相关][curvefs-client-logic]
+**类别：** [通用逻辑][common-logic]、[CurveFS 客户端相关][dingofs-client-logic]
 
 **描述：** 卸载 CurveFS 文件系统失败
 
@@ -528,7 +528,7 @@ c700e1f6acab  curvebs  client-host3  52554173a54f  Up 36 hours  {"user":"curve",
 **如何解决：** 在删除 playground 时，需要指定 playground 的名称，用户可通过 `playground ls` 命令查看所有的 playground 列表，并指定相应的 playground 名称进行删除
 
 ```shell
-$ curveadm playground ls
+$ dingoadm playground ls
 ```
 
 ```shell
@@ -536,77 +536,77 @@ Get Playground Status: [OK]
 
 Id  Name                           Create Time          Status
 --  ----                           -----------          ------
-1   playground-curvebs-1661257926  2022-08-23 20:32:09  Up 3 minutes
-2   playground-curvebs-1661258009  2022-08-23 20:33:32  Up About a minute
+1   playground-dingobs-1661257926  2022-08-23 20:32:09  Up 3 minutes
+2   playground-dingobs-1661258009  2022-08-23 20:33:32  Up About a minute
 ```
 
 示例：
 
 ```shell
-$ curveadm playground rm playground-curvebs-1661257926
+$ dingoadm playground rm playground-dingobs-1661257926
 ```
 
-[init]: https://github.com/opencurve/curveadm/wiki/errno#主类
-[database]: https://github.com/opencurve/curveadm/wiki/errno#主类
-[command-options]: https://github.com/opencurve/curveadm/wiki/errno#主类
-[configure]: https://github.com/opencurve/curveadm/wiki/errno#主类
-[common-logic]: https://github.com/opencurve/curveadm/wiki/errno#主类
-[execute-command]:  https://github.com/opencurve/curveadm/wiki/errno#主类
-[cluster-options]: https://github.com/opencurve/curveadm/wiki/errno#子类
-[client-common-options]:  https://github.com/opencurve/curveadm/wiki/errno#子类
-[curvebs-client-options]:  https://github.com/opencurve/curveadm/wiki/errno#子类
-[curvefs-client-options]:  https://github.com/opencurve/curveadm/wiki/errno#子类
-[playground-options]: https://github.com/opencurve/curveadm/wiki/errno#子类
-[configure-common]: https://github.com/opencurve/curveadm/wiki/errno#子类
-[curveadm-configure]: https://github.com/opencurve/curveadm/wiki/errno#子类
-[hosts-configure]: https://github.com/opencurve/curveadm/wiki/errno#子类
-[topology-configure]: https://github.com/opencurve/curveadm/wiki/errno#子类
-[format-configure]: https://github.com/opencurve/curveadm/wiki/errno#子类
-[client-configure]: https://github.com/opencurve/curveadm/wiki/errno#子类
-[hosts-logic]:  https://github.com/opencurve/curveadm/wiki/errno#子类
-[service-logic]: https://github.com/opencurve/curveadm/wiki/errno#子类
-[curvefs-client-logic]: https://github.com/opencurve/curveadm/wiki/errno#子类
-[curvebs-client-logic]: https://github.com/opencurve/curveadm/wiki/errno#子类
-[polarfs-logic]: https://github.com/opencurve/curveadm/wiki/errno#子类
-[playground-logic]: https://github.com/opencurve/curveadm/wiki/errno#子类
-[topology-precheck]: https://github.com/opencurve/curveadm/wiki/errno#子类
-[ssh-precheck]: https://github.com/opencurve/curveadm/wiki/errno#子类
-[permission-precheck]: https://github.com/opencurve/curveadm/wiki/errno#子类
-[kernel-precheck]: https://github.com/opencurve/curveadm/wiki/errno#子类
-[network-precheck]: https://github.com/opencurve/curveadm/wiki/errno#子类
-[date-precheck]: https://github.com/opencurve/curveadm/wiki/errno#子类
-[service-precheck]: https://github.com/opencurve/curveadm/wiki/errno#子类
-[command-common]: https://github.com/opencurve/curveadm/wiki/errno#子类
-[others-command]: https://github.com/opencurve/curveadm/wiki/errno#子类
-[docker-command]:  https://github.com/opencurve/curveadm/wiki/errno#子类
-[ssh-connection]:  https://github.com/opencurve/curveadm/wiki/errno#子类
-[shell-command]:  https://github.com/opencurve/curveadm/wiki/errno#子类
-[database-common-solution]: https://github.com/opencurve/curveadm/wiki/errno#数据库类错误码
-[insatall-directory]: https://github.com/opencurve/curveadm/wiki/overview#安装目录
-[precheck]: https://github.com/opencurve/curveadm/wiki/precheck
-[clean-cluster]: https://github.com/opencurve/curveadm/wiki/maintain-curve#清理集群
-[map]: https://github.com/opencurve/curveadm/wiki/curvebs-client-deployment#第-4-步映射-curvebs-卷
-[mount]: https://github.com/opencurve/curveadm/wiki/curvefs-client-deployment#第-4-步挂载-curvefs-文件系统
-[variable]: https://github.com/opencurve/curveadm/wiki/topology#变量
-[curveadm-configure-file]: https://github.com/opencurve/curveadm/wiki/install-curveadm#curveadm-配置文件
-[hosts]: https://github.com/opencurve/curveadm/wiki/hosts
-[topology]: https://github.com/opencurve/curveadm/wiki/topology
-[replicas]: https://github.com/opencurve/curveadm/wiki/topology#replicas
-[scale-curve]: https://github.com/opencurve/curveadm/wiki/scale-curve
-[migrate-curve]: https://github.com/opencurve/curveadm/wiki/migrate-curve
-[format-disk]: https://github.com/opencurve/curveadm/wiki/curvebs-cluster-deployment#第-4-步格式化磁盘
-[curvebs-client-configure]: https://github.com/opencurve/curveadm/wiki/curvebs-client-deployment#第-3-步准备客户端配置文件
-[curvefs-client-configure]: https://github.com/opencurve/curveadm/wiki/curvefs-client-deployment#第-3-步准备客户端配置文件
-[add-and-checkout]: https://github.com/opencurve/curveadm/wiki/curvebs-cluster-deployment#第-6-步添加集群并切换集群
-[umap]: https://github.com/opencurve/curveadm/wiki/curvebs-client-deployment#其他取消-curvebs-卷映射
-[umount]: https://github.com/opencurve/curveadm/wiki/curvefs-client-deployment#其他卸载文件系统
-[chunkfilepool]: https://github.com/opencurve/curve/blob/master/docs/cn/chunkserver_design.md#224-chunkfilepool
-[config-template]: https://github.com/opencurve/curveadm/tree/master/configs
-[execute-command-common-solution]: https://github.com/opencurve/curveadm/wiki/errno#命令执行类错误码
+[init]: https://github.com/opendingo/dingoadm/wiki/errno#主类
+[database]: https://github.com/opendingo/dingoadm/wiki/errno#主类
+[command-options]: https://github.com/opendingo/dingoadm/wiki/errno#主类
+[configure]: https://github.com/opendingo/dingoadm/wiki/errno#主类
+[common-logic]: https://github.com/opendingo/dingoadm/wiki/errno#主类
+[execute-command]:  https://github.com/opendingo/dingoadm/wiki/errno#主类
+[cluster-options]: https://github.com/opendingo/dingoadm/wiki/errno#子类
+[client-common-options]:  https://github.com/opendingo/dingoadm/wiki/errno#子类
+[dingobs-client-options]:  https://github.com/opendingo/dingoadm/wiki/errno#子类
+[dingofs-client-options]:  https://github.com/opendingo/dingoadm/wiki/errno#子类
+[playground-options]: https://github.com/opendingo/dingoadm/wiki/errno#子类
+[configure-common]: https://github.com/opendingo/dingoadm/wiki/errno#子类
+[dingoadm-configure]: https://github.com/opendingo/dingoadm/wiki/errno#子类
+[hosts-configure]: https://github.com/opendingo/dingoadm/wiki/errno#子类
+[topology-configure]: https://github.com/opendingo/dingoadm/wiki/errno#子类
+[format-configure]: https://github.com/opendingo/dingoadm/wiki/errno#子类
+[client-configure]: https://github.com/opendingo/dingoadm/wiki/errno#子类
+[hosts-logic]:  https://github.com/opendingo/dingoadm/wiki/errno#子类
+[service-logic]: https://github.com/opendingo/dingoadm/wiki/errno#子类
+[dingofs-client-logic]: https://github.com/opendingo/dingoadm/wiki/errno#子类
+[dingobs-client-logic]: https://github.com/opendingo/dingoadm/wiki/errno#子类
+[polarfs-logic]: https://github.com/opendingo/dingoadm/wiki/errno#子类
+[playground-logic]: https://github.com/opendingo/dingoadm/wiki/errno#子类
+[topology-precheck]: https://github.com/opendingo/dingoadm/wiki/errno#子类
+[ssh-precheck]: https://github.com/opendingo/dingoadm/wiki/errno#子类
+[permission-precheck]: https://github.com/opendingo/dingoadm/wiki/errno#子类
+[kernel-precheck]: https://github.com/opendingo/dingoadm/wiki/errno#子类
+[network-precheck]: https://github.com/opendingo/dingoadm/wiki/errno#子类
+[date-precheck]: https://github.com/opendingo/dingoadm/wiki/errno#子类
+[service-precheck]: https://github.com/opendingo/dingoadm/wiki/errno#子类
+[command-common]: https://github.com/opendingo/dingoadm/wiki/errno#子类
+[others-command]: https://github.com/opendingo/dingoadm/wiki/errno#子类
+[docker-command]:  https://github.com/opendingo/dingoadm/wiki/errno#子类
+[ssh-connection]:  https://github.com/opendingo/dingoadm/wiki/errno#子类
+[shell-command]:  https://github.com/opendingo/dingoadm/wiki/errno#子类
+[database-common-solution]: https://github.com/opendingo/dingoadm/wiki/errno#数据库类错误码
+[insatall-directory]: https://github.com/opendingo/dingoadm/wiki/overview#安装目录
+[precheck]: https://github.com/opendingo/dingoadm/wiki/precheck
+[clean-cluster]: https://github.com/opendingo/dingoadm/wiki/maintain-dingo#清理集群
+[map]: https://github.com/opendingo/dingoadm/wiki/dingobs-client-deployment#第-4-步映射-dingobs-卷
+[mount]: https://github.com/opendingo/dingoadm/wiki/dingofs-client-deployment#第-4-步挂载-dingofs-文件系统
+[variable]: https://github.com/opendingo/dingoadm/wiki/topology#变量
+[dingoadm-configure-file]: https://github.com/opendingo/dingoadm/wiki/install-dingoadm#dingoadm-配置文件
+[hosts]: https://github.com/opendingo/dingoadm/wiki/hosts
+[topology]: https://github.com/opendingo/dingoadm/wiki/topology
+[replicas]: https://github.com/opendingo/dingoadm/wiki/topology#replicas
+[scale-dingo]: https://github.com/opendingo/dingoadm/wiki/scale-dingo
+[migrate-dingo]: https://github.com/opendingo/dingoadm/wiki/migrate-dingo
+[format-disk]: https://github.com/opendingo/dingoadm/wiki/dingobs-cluster-deployment#第-4-步格式化磁盘
+[dingobs-client-configure]: https://github.com/opendingo/dingoadm/wiki/dingobs-client-deployment#第-3-步准备客户端配置文件
+[dingofs-client-configure]: https://github.com/opendingo/dingoadm/wiki/dingofs-client-deployment#第-3-步准备客户端配置文件
+[add-and-checkout]: https://github.com/opendingo/dingoadm/wiki/dingobs-cluster-deployment#第-6-步添加集群并切换集群
+[umap]: https://github.com/opendingo/dingoadm/wiki/dingobs-client-deployment#其他取消-dingobs-卷映射
+[umount]: https://github.com/opendingo/dingoadm/wiki/dingofs-client-deployment#其他卸载文件系统
+[chunkfilepool]: https://github.com/opendingo/dingo/blob/master/docs/cn/chunkserver_design.md#224-chunkfilepool
+[config-template]: https://github.com/opendingo/dingoadm/tree/master/configs
+[execute-command-common-solution]: https://github.com/opendingo/dingoadm/wiki/errno#命令执行类错误码
 [start-docker-daemon]: https://yeasy.gitbook.io/docker_practice/install/ubuntu#qi-dong-docker
-[issue]: https://github.com/opencurve/curveadm/issues
-[topology]: https://github.com/opencurve/curveadm/wiki/topology
-[install-requirements]: https://github.com/opencurve/curveadm/wiki/install-curveadm#安装依赖
-[important-configure]: https://github.com/opencurve/curveadm/wiki/topology#curvebs-重要配置项
-[curvebs-important-configure]: https://github.com/opencurve/curveadm/wiki/topology#curvebs-重要配置项
-[curvefs-important-configure]: https://github.com/opencurve/curveadm/wiki/topology#curvefs-重要配置项
+[issue]: https://github.com/opendingo/dingoadm/issues
+[topology]: https://github.com/opendingo/dingoadm/wiki/topology
+[install-requirements]: https://github.com/opendingo/dingoadm/wiki/install-dingoadm#安装依赖
+[important-configure]: https://github.com/opendingo/dingoadm/wiki/topology#dingobs-重要配置项
+[dingobs-important-configure]: https://github.com/opendingo/dingoadm/wiki/topology#dingobs-重要配置项
+[dingofs-important-configure]: https://github.com/opendingo/dingoadm/wiki/topology#dingofs-重要配置项

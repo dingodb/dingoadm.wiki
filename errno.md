@@ -1,4 +1,4 @@
-CurveAdm 错误码
+DingoAdm 错误码
 ===
 
 * [简介](#简介)
@@ -12,7 +12,7 @@ CurveAdm 错误码
 简介
 ---
 
-CurveAdm 错误码是 Curve 团队为了提高用户部署成功率、指导用户解决部署中可能出现的各类问题而设计的全局唯一的跟踪码。
+DingoAdm 错误码是为了提高用户部署成功率、指导用户解决部署中可能出现的各类问题而设计的全局唯一的跟踪码。
 
 ```yaml
 ---
@@ -20,8 +20,8 @@ Error-Code: 540000
 Error-Description: port is already in use
 Error-Clue: host=centos7-002, port=8202
 How to Solve:
-  * Website: https://github.com/opencurve/curveadm/wiki/errno#540000
-  * Log: /root/.curveadm/logs/curveadm-2022-08-11_10-52-23.log
+  * Website: https://github.com/dingodb/dingoadm/wiki/errno#540000
+  * Log: /root/.dingoadm/logs/dingoadm-2022-08-11_10-52-23.log
   * WeChat: opencurve_bot
 ```
 
@@ -47,7 +47,7 @@ How to Solve:
 
 | 主类 | 类别说明                                                       | 通用解决方法                              |
 | :--- | :---                                                           | :---                                      |
-| 0    | **初始化**相关，如创建 CurveAdm 必要的目录失败                 | [初始化类错误码](#初始化类错误码)         |
+| 0    | **初始化**相关，如创建 DingoAdm 必要的目录失败                 | [初始化类错误码](#初始化类错误码)         |
 | 1    | **数据库**相关，如 SQLite 数据库初始化失败、执行 SQL 语句失败  | [数据库类错误码](#数据库类错误码)         |
 | 2    | **命令行选项**相关，如用户输入的命令行选项值为无效值           | [命令行选项类错误码](#命令行选项类错误码) |
 | 3    | **配置文件**相关，如解析配置文件失败、配置文件中的值不符合要求 | [配置文件类错误码](#配置文件类错误码)     |
@@ -60,14 +60,14 @@ How to Solve:
 
 | 主类 | 主类说明       | 子类 | 子类说明                                             |
 | :--- | :---           | :--- | :---                                                 |
-| `0`  | **初始化**     | `0*` | 初始化 CurveAdm                                      |
+| `0`  | **初始化**     | `0*` | 初始化 DingoAdm                                      |
 | `1`  | **数据库**     | `0*` | SQLite 数据库初始化失败                              |
 |      |                | `1*` | 执行 SQL 语句失败                                    |
 | `2`  | **命令行选项** | `0*` | 主机命令相关选项                                     |
 |      |                | `1*` | 服务/集群命令相关选项                                |
 |      |                | `2*` | 客户端命令相关选项                                   |
 | `3`  | **配置文件**   | `0*` | 配置文件通用                                         |
-|      |                | `1*` | CurveAdm 配置文件相关，即 *~/.curveadm/curveadm.cfg* |
+|      |                | `1*` | DingoAdm 配置文件相关，即 *~/.dingoadm/dingoadm.cfg* |
 |      |                | `2*` | 主机配置文件相关，即 *hosts.yaml*                    |
 |      |                | `3*` | 集群拓扑文件相关，即 *topology.yaml*                 |
 |      |                | `4*` | 格式化配置文件相关，即 *format.yaml*                 |
@@ -75,7 +75,7 @@ How to Solve:
 | `4`  | **通用逻辑**   | `0*` | 主机相关逻辑                                         |
 |      |                | `1*` | 服务相关逻辑                                         |
 |      |                | `2*` | CurveBS 客户端相关逻辑                               |
-|      |                | `3*` | CurveFS 客户端相关逻辑                               |
+|      |                | `3*` | DingoFS 客户端相关逻辑                               |
 |      |                | `4*` | PolarFS 相关逻辑                                     |
 |      |                | `5*` | playground 相关逻辑                                  |
 | `5`  | **预检**       | `0*` | 拓扑文件预检项 *<topology\>*                         |
@@ -106,11 +106,11 @@ How to Solve:
 #### 数据库类错误码
 
 数据库相关错误只会在以下 2 种情况中会被报告：
-  * CurveAdm 版本和已存在数据库文件不兼容（如当前 CurveAdm 是 `v0.1.0` 版本，而数据库文件是 `v0.0.27` 版本的 CurveAdm 创建的）
-  * CurveAdm 代码逻辑出现漏洞
+  * DingoAdm 版本和已存在数据库文件不兼容（如当前 DingoAdm 是 `v0.1.0` 版本，而数据库文件是 `v0.0.27` 版本的 DingoAdm 创建的）
+  * DingoAdm 代码逻辑出现漏洞
 
 遇到这类错误，如果是已经部署了重要集群的用户，我们建议立马停止手头的操作，并联系 Curve 团队的小伙伴进行排查，
-以免污染数据库。而对于其他用户来说，重新安装最新版 CurveAdm 即可
+以免污染数据库。而对于其他用户来说，重新安装最新版 DingoAdm 即可
 
 #### 命令行选项类错误码
 
@@ -135,17 +135,17 @@ How to Solve:
 
 #### 未知错误码
 
-这类错误属于错误逃逸，表明错误没有被 CurveAdm 捕获到，用户可提交 issue 或添加微信群报告该错误，来帮助 CurveAdm 变得更好
+这类错误属于错误逃逸，表明错误没有被 DingoAdm 捕获到，用户可提交 issue 或添加微信群报告该错误，来帮助 DingoAdm 变得更好
 
 ### 查看错误码列表
 
 ```shell
-$ curveadm -d
+$ dingoadm -d
 ```
 
 ```yaml
 000001 get user home dir failed
-000002 create curveadm subdirectory failed
+000002 create dingoadm subdirectory failed
 000003 init logger failed
 100000 init SQLite database failed
 110000 execute SQL failed which get hosts

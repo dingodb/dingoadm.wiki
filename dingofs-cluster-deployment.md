@@ -71,7 +71,7 @@ $ dingoadm hosts commit hosts.yaml
   所有服务都运行在一台主机，一般用于体验或测试
 
 
-* [多机部署][curvefs-cluster-topology]
+* [多机部署][dingofs-cluster-topology]
 
   通用的多机部署的基础模板，可用于生产环境或测试
 
@@ -82,7 +82,7 @@ $ vim topology.yaml
 ```
 
 ```yaml
-kind: curvefs
+kind: dingofs
 global:
   container_image: dingodatabase/dingofs:latest
   log_dir: ${home}/curvefs/logs/${service_role}

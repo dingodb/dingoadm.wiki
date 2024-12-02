@@ -1,9 +1,9 @@
 # CurveFS 使用 memcached
 
-- [CurveFS 使用 memcached](#curvefs-使用-memcached)
-  - [使用 Curveadm playbook 部署 memcached 集群](#使用-curveadm-playbook-部署-memcached-集群)
+- [CurveFS 使用 memcached](#dingofs-使用-memcached)
+  - [使用 Curveadm playbook 部署 memcached 集群](#使用-dingoadm-playbook-部署-memcached-集群)
     - [第 1 步：环境准备](#第-1-步环境准备)
-    - [第 2 步：在中控机上安装 CurveAdm](#第-2-步在中控机上安装-curveadm)
+    - [第 2 步：在中控机上安装 CurveAdm](#第-2-步在中控机上安装-dingoadm)
     - [第 3 步：导入主机列表](#第-3-步导入主机列表)
       - [1. 准备主机列表](#1-准备主机列表)
         - [global](#global)
@@ -18,22 +18,22 @@
       - [停止 memcached 集群](#停止-memcached-集群)
       - [清理 memcached 集群](#清理-memcached-集群)
 - [添加 memcached 集群](#添加-memcached-集群)
-- [CurveFS client 使用 memcached 集群](#curvefs-client-使用-memcached-集群)
+- [CurveFS client 使用 memcached 集群](#dingofs-client-使用-memcached-集群)
 
-`memcached` 可以为 `curvefs client` 提供缓存功能，解决 `client` 对接 s3 时性能不足的问题。
-下面介绍如何使用 `curveadm playbook` 部署 `memcached` 。
-所使用到的所有文件可以从 [memcached](https://github.com/opencurve/curveadm/tree/master/playbook/memcached) 中获取。
+`memcached` 可以为 `dingofs client` 提供缓存功能，解决 `client` 对接 s3 时性能不足的问题。
+下面介绍如何使用 `dingoadm playbook` 部署 `memcached` 。
+所使用到的所有文件可以从 [memcached](https://github.com/opendingo/dingoadm/tree/master/playbook/memcached) 中获取。
 
 ## 使用 Curveadm playbook 部署 memcached 集群
 
 ### 第 1 步：环境准备
 
-* [软硬件环境需求](install-curveadm#软硬件环境需求)
-* [安装依赖](install-curveadm#安装依赖)
+* [软硬件环境需求](install-dingoadm#软硬件环境需求)
+* [安装依赖](install-dingoadm#安装依赖)
 
 ### 第 2 步：在中控机上安装 CurveAdm
 
-* [安装 CurveAdm](install-curveadm#安装-curveadm)
+* [安装 CurveAdm](install-dingoadm#安装-dingoadm)
 
 ### 第 3 步：导入主机列表
 
@@ -48,9 +48,9 @@ vim hosts.yaml
 
 ```yaml
 global:
-  user: curve
+  user: dingo
   ssh_port: 22
-  private_key_file: /home/curve/.ssh/id_rsa
+  private_key_file: /home/dingo/.ssh/id_rsa
 
 hosts:
   - host: server-host1
@@ -141,7 +141,7 @@ hosts:
 
 ##### host 和 hostname
 
-`hostname` 记录要部署机器的 `ip`，使用 `host` 作为机器的别名，一个 `host` 表示一台机器，是 `curveadm playbook` 执行的基本单位。
+`hostname` 记录要部署机器的 `ip`，使用 `host` 作为机器的别名，一个 `host` 表示一台机器，是 `dingoadm playbook` 执行的基本单位。
 如果想在一台机器上部署多个服务，可以保持 `hostname` 一致，然后使用不同的 `host` 来区别。
 以下方式表示在机器 `10.0.1.1` 上同时部署两个服务：
 
@@ -155,12 +155,12 @@ hosts:
 
 ##### lables
 
-`labels` 表示机器的标签，允许有多个，拥有同一个 `label` 的机器表示归属于同一个组，`curveadm playbook` 管理的基本单位。
-`curveadm playbook` 执行时使用 `-l` 或者 `--label` 指定标签来识别要执行命令的机器。
+`labels` 表示机器的标签，允许有多个，拥有同一个 `label` 的机器表示归属于同一个组，`dingoadm playbook` 管理的基本单位。
+`dingoadm playbook` 执行时使用 `-l` 或者 `--label` 指定标签来识别要执行命令的机器。
 如以下命令就表示在所有拥有 label `memcached` 机器上执行 `xxx.sh` 脚本。
 
 ```bash
-curveadm playbook --label memcached xxx.sh
+dingoadm playbook --label memcached xxx.sh
 ```
 
 ##### env
@@ -189,7 +189,7 @@ init() {
 #### 2. 导入主机列表
 
 ```bash
-curveadm hosts commit hosts.yaml
+dingoadm hosts commit hosts.yaml
 ```
 
 ### 第 4 步：部署 memcached 集群
@@ -198,7 +198,7 @@ curveadm hosts commit hosts.yaml
 假设已经成功导入主机，执行一下命令部署 `memcached` 集群：
 
 ```bash
-curveadm playbook -l memcached deploy.sh
+dingoadm playbook -l memcached deploy.sh
 ```
 
 成功部署的输出如下：
@@ -238,7 +238,7 @@ CONTAINER ID        NAMES               STATUS
 使用以下命令检查 `memcached` 的状态
 
 ```bash
-curveadm playbook -l memcached status.sh
+dingoadm playbook -l memcached status.sh
 ```
 
 输出如下：
@@ -269,7 +269,7 @@ memcached addr: 10.0.1.3:11211
 使用以下命令停止 `memcached` 集群:
 
 ```bash
-curveadm playbook -l memcached stop.sh
+dingoadm playbook -l memcached stop.sh
 ```
 
 输出如下：
@@ -293,7 +293,7 @@ TOTAL: 3 hosts
 使用以下命令停止 `memcached` 集群:
 
 ```bash
-curveadm playbook -l memcached clean.sh
+dingoadm playbook -l memcached clean.sh
 ```
 
 输出如下：
@@ -317,13 +317,13 @@ TOTAL: 3 hosts
 
 首先查看集群有哪些服务，服务状态是否正常：
 ```bash
-curveadm status 
+dingoadm status 
 
 ----------------------------------------------------------------
 Get Service Status: [OK]  
 
 cluster name      : **********
-cluster kind      : curvefs
+cluster kind      : dingofs
 cluster mds addr  : **********,**********,**********
 cluster mds leader: ********** / ddd28e44de66
 ……
@@ -331,17 +331,17 @@ cluster mds leader: ********** / ddd28e44de66
 
 然后进入某一个容器（请将后面的 id 更换为自己的Id）：
 ```bash
-curveadm enter ddd28e44de66
+dingoadm enter ddd28e44de66
 ```
 
 在容器中执行以下命令，添加 memcached 集群到 mds（后面的地址根据自己的情况修改）：
 ```bash
-curve fs create cachecluster  --servers 10.0.1.1:11211,10.0.1.2:11211,10.0.1.3:11211
+dingo fs create cachecluster  --servers 10.0.1.1:11211,10.0.1.2:11211,10.0.1.3:11211
 ```
 
 添加成功后，可以通过以下命令查看 memcached 集群的信息：
 ```bash
-curve fs list cachecluster
+dingo fs list cachecluster
 ```
 
 # CurveFS client 使用 memcached 集群
@@ -351,14 +351,14 @@ curve fs list cachecluster
   
 ```yaml
 # client.yaml
-kind: curvefs
+kind: dingofs
 s3.ak: <>
 s3.sk: <>
 s3.endpoint: <>
 s3.bucket_name: <>
-container_image: opencurvedocker/curvefs:latest
+container_image: opendingodocker/dingofs:latest
 mdsOpt.rpcRetryOpt.addrs: 10.0.1.1:6700,10.0.1.2:6700,10.0.1.3:6700
-log_dir: /home/curve/curvebs/logs/client
-data_dir: /data/curvefs
+log_dir: /home/dingo/dingobs/logs/client
+data_dir: /data/dingofs
 fuseClient.supportKVcache: true
 ```

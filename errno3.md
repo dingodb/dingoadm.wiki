@@ -442,7 +442,7 @@ hosts:
 示例：
 
 ```yaml
-kind: curvefs
+kind: dingofs
 global:
   container_image: opencurvedocker/curvefs:latest
   data_dir: /home/curve/curvefs/data/${service_role}
@@ -468,7 +468,7 @@ etcd_services:
 示例：
 
 ```yaml
-kind: curvefs
+kind: dingofs
 global:
   container_image: opencurvedocker/curvefs:latest
   data_dir: /home/curve/curvefs/data/${service_role}
@@ -494,7 +494,7 @@ etcd_services:
 示例：
 
 ```yaml
-kind: curvefs
+kind: dingofs
 global:
   variable:
     name: curve    # 正确
@@ -514,7 +514,7 @@ global:
 示例：
 
 ```yaml
-kind: curvefs
+kind: dingofs
 global:
   variable:
     from: ${to}
@@ -597,7 +597,7 @@ kind: curvebs
 CurveFS 集群拓扑示例：
 
 ```yaml
-kind: curvefs
+kind: dingofs
 ...
 ```
 
@@ -614,7 +614,7 @@ kind: curvefs
 > 以下的集群拓扑文件中不存在任何服务
 
 ```yaml
-kind: curvefs
+kind: dingofs
 global:
   container_image: opencurvedocker/curvefs:latest
   data_dir: /home/curve/curvefs/data/${service_role}
@@ -626,7 +626,7 @@ global:
 > 以下的集群拓扑文件中包含了 curvefs 所需的所有服务（etcd、mds、metaserver）
 
 ```yaml
-kind: curvefs
+kind: dingofs
 global:
   container_image: opencurvedocker/curvefs:latest
   data_dir: /home/curve/curvefs/data/${service_role}
@@ -929,7 +929,7 @@ chunkserver_services:
 > 新增 debian10-004、debian10-005、debian10-006 3 台主机
 
 ```yaml
-kind: curvefs
+kind: dingofs
 global:
   container_image: opencurvedocker/curvefs:latest
   variable:
@@ -961,7 +961,7 @@ metaserver_services:
 > 只新增 debian10-004 这一台主机
 
 ```yaml
-kind: curvefs
+kind: dingofs
 global:
   container_image: opencurvedocker/curvefs:latest
   variable:
@@ -1280,7 +1280,7 @@ kind: curvebs
 CurveFS 客户端配置文件示例：
 
 ```yaml
-kind: curvefs
+kind: dingofs
 ...
 ```
 
@@ -1318,7 +1318,7 @@ kind: curvebs
 client.yaml 示例：
 
 ```yaml
-kind: curvefs
+kind: dingofs
 ...
 ```
 
@@ -1351,7 +1351,7 @@ mds.listen.addr: 10.0.1.1:6700,10.0.1.2:6700,10.0.1.3:6700
 CurveFS 客户端配置文件示例：
 
 ```yaml
-kind: curvefs
+kind: dingofs
 mdsOpt.rpcRetryOpt.addrs: 10.0.1.1:6700,10.0.1.2:6700,10.0.1.3:6700
 ...
 ```

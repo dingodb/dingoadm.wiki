@@ -1,4 +1,4 @@
-CurveAdm 错误码
+DingoAdm 错误码
 ===
 
 * [简介](#简介)
@@ -12,7 +12,7 @@ CurveAdm 错误码
 简介
 ---
 
-CurveAdm 错误码是 Curve 团队为了提高用户部署成功率、指导用户解决部署中可能出现的各类问题而设计的全局唯一的跟踪码。
+DingoAdm 错误码是为了提高用户部署成功率、指导用户解决部署中可能出现的各类问题而设计的全局唯一的跟踪码。
 
 ```yaml
 ---
@@ -20,8 +20,8 @@ Error-Code: 540000
 Error-Description: port is already in use
 Error-Clue: host=centos7-002, port=8202
 How to Solve:
-  * Website: https://github.com/opencurve/curveadm/wiki/errno#540000
-  * Log: /root/.curveadm/logs/curveadm-2022-08-11_10-52-23.log
+  * Website: https://github.com/dingodb/dingoadm/wiki/errno#540000
+  * Log: /root/.dingoadm/logs/dingoadm-2022-08-11_10-52-23.log
   * WeChat: opencurve_bot
 ```
 
@@ -47,7 +47,7 @@ How to Solve:
 
 | 主类 | 类别说明                                                       | 通用解决方法                              |
 | :--- | :---                                                           | :---                                      |
-| 0    | **初始化**相关，如创建 CurveAdm 必要的目录失败                 | [初始化类错误码](#初始化类错误码)         |
+| 0    | **初始化**相关，如创建 DingoAdm 必要的目录失败                 | [初始化类错误码](#初始化类错误码)         |
 | 1    | **数据库**相关，如 SQLite 数据库初始化失败、执行 SQL 语句失败  | [数据库类错误码](#数据库类错误码)         |
 | 2    | **命令行选项**相关，如用户输入的命令行选项值为无效值           | [命令行选项类错误码](#命令行选项类错误码) |
 | 3    | **配置文件**相关，如解析配置文件失败、配置文件中的值不符合要求 | [配置文件类错误码](#配置文件类错误码)     |
@@ -60,14 +60,14 @@ How to Solve:
 
 | 主类 | 主类说明       | 子类 | 子类说明                                             |
 | :--- | :---           | :--- | :---                                                 |
-| `0`  | **初始化**     | `0*` | 初始化 CurveAdm                                      |
+| `0`  | **初始化**     | `0*` | 初始化 DingoAdm                                      |
 | `1`  | **数据库**     | `0*` | SQLite 数据库初始化失败                              |
 |      |                | `1*` | 执行 SQL 语句失败                                    |
 | `2`  | **命令行选项** | `0*` | 主机命令相关选项                                     |
 |      |                | `1*` | 服务/集群命令相关选项                                |
 |      |                | `2*` | 客户端命令相关选项                                   |
 | `3`  | **配置文件**   | `0*` | 配置文件通用                                         |
-|      |                | `1*` | CurveAdm 配置文件相关，即 *~/.curveadm/curveadm.cfg* |
+|      |                | `1*` | DingoAdm 配置文件相关，即 *~/.dingoadm/dingoadm.cfg* |
 |      |                | `2*` | 主机配置文件相关，即 *hosts.yaml*                    |
 |      |                | `3*` | 集群拓扑文件相关，即 *topology.yaml*                 |
 |      |                | `4*` | 格式化配置文件相关，即 *format.yaml*                 |
@@ -75,7 +75,7 @@ How to Solve:
 | `4`  | **通用逻辑**   | `0*` | 主机相关逻辑                                         |
 |      |                | `1*` | 服务相关逻辑                                         |
 |      |                | `2*` | CurveBS 客户端相关逻辑                               |
-|      |                | `3*` | CurveFS 客户端相关逻辑                               |
+|      |                | `3*` | DingoFS 客户端相关逻辑                               |
 |      |                | `4*` | PolarFS 相关逻辑                                     |
 |      |                | `5*` | playground 相关逻辑                                  |
 | `5`  | **预检**       | `0*` | 拓扑文件预检项 *<topology\>*                         |
@@ -106,11 +106,11 @@ How to Solve:
 #### 数据库类错误码
 
 数据库相关错误只会在以下 2 种情况中会被报告：
-  * CurveAdm 版本和已存在数据库文件不兼容（如当前 CurveAdm 是 `v0.1.0` 版本，而数据库文件是 `v0.0.27` 版本的 CurveAdm 创建的）
-  * CurveAdm 代码逻辑出现漏洞
+  * DingoAdm 版本和已存在数据库文件不兼容（如当前 DingoAdm 是 `v0.1.0` 版本，而数据库文件是 `v0.0.27` 版本的 DingoAdm 创建的）
+  * DingoAdm 代码逻辑出现漏洞
 
 遇到这类错误，如果是已经部署了重要集群的用户，我们建议立马停止手头的操作，并联系 Curve 团队的小伙伴进行排查，
-以免污染数据库。而对于其他用户来说，重新安装最新版 CurveAdm 即可
+以免污染数据库。而对于其他用户来说，重新安装最新版 DingoAdm 即可
 
 #### 命令行选项类错误码
 
@@ -135,17 +135,17 @@ How to Solve:
 
 #### 未知错误码
 
-这类错误属于错误逃逸，表明错误没有被 CurveAdm 捕获到，用户可提交 issue 或添加微信群报告该错误，来帮助 CurveAdm 变得更好
+这类错误属于错误逃逸，表明错误没有被 DingoAdm 捕获到，用户可提交 issue 或添加微信群报告该错误，来帮助 DingoAdm 变得更好
 
 ### 查看错误码列表
 
 ```shell
-$ curveadm -d
+$ dingoadm -d
 ```
 
 ```yaml
 000001 get user home dir failed
-000002 create curveadm subdirectory failed
+000002 create dingoadm subdirectory failed
 000003 init logger failed
 100000 init SQLite database failed
 110000 execute SQL failed which get hosts
@@ -426,21 +426,21 @@ $ curveadm -d
 
 **描述：** 获取用户主目录失败
 
-**如何解决：** 用户需确认当前用户是否拥有主目录，并且得确保当前执行用户即为 CurveAdm 的安装用户，切勿添加 `sudo` 或以其他用户执行不属于当前用户的 CurveAdm。此外，用户也可以通过错误线索和查看错误日志来锁定相关问题，并进行排除
+**如何解决：** 用户需确认当前用户是否拥有主目录，并且得确保当前执行用户即为 DingoAdm 的安装用户，切勿添加 `sudo` 或以其他用户执行不属于当前用户的 DingoAdm。此外，用户也可以通过错误线索和查看错误日志来锁定相关问题，并进行排除
 
 示例：
 
 ```shell
-$ sudo curveadm # 错误，切勿添加 sudo 执行 curveadm
+$ sudo dingoadm # 错误，切勿添加 sudo 执行 dingoadm
 ```
 
 ## 000002
 
 **类别：** [初始化][init]
 
-**描述：** 创建 `CurveAdm` 项目子目录失败
+**描述：** 创建 `DingoAdm` 项目子目录失败
 
-**如何解决：** 用户需确保当前 CurveAdm 的安装目录的权限依旧属于当前用户，详见[CurveAdm 安装目录][insatall-directory]。此外，用户也可以通过错误线索和查看错误日志来锁定相关问题，并进行排除
+**如何解决：** 用户需确保当前 DingoAdm 的安装目录的权限依旧属于当前用户，详见[DingoAdm 安装目录][insatall-directory]。此外，用户也可以通过错误线索和查看错误日志来锁定相关问题，并进行排除
 
 ## 000003
 
@@ -450,8 +450,8 @@ $ sudo curveadm # 错误，切勿添加 sudo 执行 curveadm
 
 **如何解决：** 我们已知的报告该错误码的情况有以下几个：
 
-* CurveAdm 安装目录所在磁盘的空间已被用尽，详见[CurveAdm 安装目录][insatall-directory]
-* CurveAdm 安装目录的权限不属于当前用户，详见[CurveAdm 安装目录][insatall-directory]
+* DingoAdm 安装目录所在磁盘的空间已被用尽，详见[DingoAdm 安装目录][insatall-directory]
+* DingoAdm 安装目录的权限不属于当前用户，详见[DingoAdm 安装目录][insatall-directory]
 
 用户需要通过错误线索和查看错误日志来锁定具体的问题，并进行排除
 
@@ -661,17 +661,17 @@ $ sudo curveadm # 错误，切勿添加 sudo 执行 curveadm
 
 **描述：** 未找到 ID 对应的服务
 
-**如何解决：** 服务 ID 可通过 `curveadm status` 命令来查看，该命令显示的第一列即为服务 ID：
+**如何解决：** 服务 ID 可通过 `dingoadm status` 命令来查看，该命令显示的第一列即为服务 ID：
 
 ```shell
-$ curveadm status
+$ dingoadm status
 ```
 
 ```shell
 Get Service Status: [OK]
 
 cluster name      : my-cluster
-cluster kind      : curvefs
+cluster kind      : dingofs
 cluster mds addr  : 10.0.1.1:6700,10.0.1.2:6700,10.0.1.3:6700
 cluster mds leader: 10.0.1.1:6700 / 505da008b59c
 
@@ -701,9 +701,9 @@ ed4533e903d9  metaserver  server-host3  1/1       a35c30e3143d  Up 45 hours
 
 **类别：** [命令行选项][command-options]、[服务选项][cluster-options]
 
-**描述：** 不支持的 CurveFS 服务角色
+**描述：** 不支持的 DingoFS 服务角色
 
-**如何解决：** CurveFS 目前支持的服务角色为以下 3 个：`etcd`、`mds`、`metaserver`。
+**如何解决：** DingoFS 目前支持的服务角色为以下 3 个：`etcd`、`mds`、`metaserver`。
 请确保在需要输入服务角色的命令选项中填写上述服务角色中的一个，用户也可以使用 `help` 命令来查看相应命令的帮助提示信息。
 
 ## 210003
@@ -717,7 +717,7 @@ ed4533e903d9  metaserver  server-host3  1/1       a35c30e3143d  Up 45 hours
 示例：
 
 ```shell
-$ curveadm deploy --skip snapshotclone
+$ dingoadm deploy --skip snapshotclone
 ```
 
 ## 210004
@@ -743,7 +743,7 @@ $ curveadm deploy --skip snapshotclone
 示例：
 
 ```shell
-$ curveadm precheck --skip topology
+$ dingoadm precheck --skip topology
 ```
 
 ## 210005
@@ -774,17 +774,17 @@ $ cuvreadm clean --only log,data
 
 **描述：** 没有匹配的服务
 
-**如何解决：** 在用户指定服务 ID、服务主机、服务角色等限定条件后，CurveAdm 未找到任何一个匹配的服务。用户可通过 `curveadm status` 命令来查看各服务的属性，并指定正确的限制属性：
+**如何解决：** 在用户指定服务 ID、服务主机、服务角色等限定条件后，DingoAdm 未找到任何一个匹配的服务。用户可通过 `dingoadm status` 命令来查看各服务的属性，并指定正确的限制属性：
 
 ```shell
-$ curveadm status
+$ dingoadm status
 ```
 
 ```shell
 Get Service Status: [OK]
 
 cluster name      : my-cluster
-cluster kind      : curvefs
+cluster kind      : dingofs
 cluster mds addr  : 10.0.1.1:6700,10.0.1.2:6700,10.0.1.3:6700
 cluster mds leader: 10.0.1.1:6700 / 505da008b59c
 
@@ -804,10 +804,10 @@ ed4533e903d9  metaserver  server-host3  1/1       a35c30e3143d  Up 45 hours
 错误示例:
 
 ```shell
-$ curveadm stop --id c9570c0d0252 --role mds
+$ dingoadm stop --id c9570c0d0252 --role mds
 ```
 
-用户在 `stop` 服务时指定了服务的 ID 为 `c9570c0d0252`，同时又指定了服务的角色为 `mds`，而我们从以上集群状态显示来看，ID 为 `c9570c0d0252` 服务对应的角色为 `etcd`，所以 CurveAdm 无法找到同时满足以上 2 个条件的服务，遂报告了该错误码。
+用户在 `stop` 服务时指定了服务的 ID 为 `c9570c0d0252`，同时又指定了服务的角色为 `mds`，而我们从以上集群状态显示来看，ID 为 `c9570c0d0252` 服务对应的角色为 `etcd`，所以 DingoAdm 无法找到同时满足以上 2 个条件的服务，遂报告了该错误码。
 
 ## 220000
 
@@ -815,7 +815,7 @@ $ curveadm stop --id c9570c0d0252 --role mds
 
 **描述：** 不支持的客户端类型
 
-**如何解决：** 目前支持的客户端类型为以下 2 个：`curvebs`、`curvefs`
+**如何解决：** 目前支持的客户端类型为以下 2 个：`curvebs`、`dingofs`
 
 ## 221000
 
@@ -828,9 +828,9 @@ $ curveadm stop --id c9570c0d0252 --role mds
 示例：
 
 ```shell
-$ curveadm map user:/volume --host client-host --create  # 正确，卷为 user:/volume
-$ curveadm map user: --host client-host --create         # 错误，缺少卷名
-$ curveadm map :/volume --host client-host --create      # 错误，缺少卷所属用户
+$ dingoadm map user:/volume --host client-host --create  # 正确，卷为 user:/volume
+$ dingoadm map user: --host client-host --create         # 错误，缺少卷名
+$ dingoadm map :/volume --host client-host --create      # 错误，缺少卷所属用户
 ```
 
 ## 221001
@@ -845,9 +845,9 @@ $ curveadm map :/volume --host client-host --create      # 错误，缺少卷所
 示例：
 
 ```shell
-$ curveadm map root:/volume --host client-host --create   # 错误，root 不能作为卷的所属用户
-$ curveadm map curve:/volume --host client-host --create  # 正确
-$ curveadm map test:/volume --host client-host --create   # 正确
+$ dingoadm map root:/volume --host client-host --create   # 错误，root 不能作为卷的所属用户
+$ dingoadm map curve:/volume --host client-host --create  # 正确
+$ dingoadm map test:/volume --host client-host --create   # 正确
 ```
 
 
@@ -862,8 +862,8 @@ $ curveadm map test:/volume --host client-host --create   # 正确
 示例：
 
 ```shell
-$ curveadm map curve:/volume --host client-host --create  # 正确，/volume 可以作为卷名
-$ curveadm map curve:volume --host client-host --create   # 错误，volume 不能作为卷名
+$ dingoadm map curve:/volume --host client-host --create  # 正确，/volume 可以作为卷名
+$ dingoadm map curve:volume --host client-host --create   # 错误，volume 不能作为卷名
 ```
 
 ## 221003
@@ -877,8 +877,8 @@ $ curveadm map curve:volume --host client-host --create   # 错误，volume 不�
 示例：
 
 ```shell
-$ curveadm map curve:/volume --host client-host --create --size 10GB  # 正确，10GB 为有效卷大小
-$ curveadm map curve:/volume --host client-host --create --size 10    # 错误，10 为无效卷大小
+$ dingoadm map curve:/volume --host client-host --create --size 10GB  # 正确，10GB 为有效卷大小
+$ dingoadm map curve:/volume --host client-host --create --size 10    # 错误，10 为无效卷大小
 ```
 
 ## 221004
@@ -892,8 +892,8 @@ $ curveadm map curve:/volume --host client-host --create --size 10    # 错误�
 示例：
 
 ```shell
-$ curveadm map curve:/volume --host client-host --create --size 10GB   # 正确，10GB 为有效卷大小
-$ curveadm map curve:/volume --host client-host --create --size -10GB  # 错误，-10GB 为无效卷大小
+$ dingoadm map curve:/volume --host client-host --create --size 10GB   # 正确，10GB 为有效卷大小
+$ dingoadm map curve:/volume --host client-host --create --size -10GB  # 错误，-10GB 为无效卷大小
 ```
 
 ## 221005
@@ -907,10 +907,10 @@ $ curveadm map curve:/volume --host client-host --create --size -10GB  # 错误�
 示例：
 
 ```shell
-$ curveadm map curve:/volume --host client-host --create --size 10GB    # 正确，10GB 为有效卷大小
-$ curveadm map curve:/volume --host client-host --create --size 1024GB  # 正确，1024GB 为有效卷大小
-$ curveadm map curve:/volume --host client-host --create --size 15GB    # 错误，15GB 为无效卷大小
-$ curveadm map curve:/volume --host client-host --create --size 5GB     # 错误，5GB 为无效卷大小
+$ dingoadm map curve:/volume --host client-host --create --size 10GB    # 正确，10GB 为有效卷大小
+$ dingoadm map curve:/volume --host client-host --create --size 1024GB  # 正确，1024GB 为有效卷大小
+$ dingoadm map curve:/volume --host client-host --create --size 15GB    # 错误，15GB 为无效卷大小
+$ dingoadm map curve:/volume --host client-host --create --size 5GB     # 错误，5GB 为无效卷大小
 ```
 
 ## 221006
@@ -919,12 +919,12 @@ $ curveadm map curve:/volume --host client-host --create --size 5GB     # 错误
 
 **描述：**  客户端配置文件不存在
 
-**如何解决：** 映射 CurveBS 卷时需要指定客户端配置文件，用户可通过 `-c` 选项指定配置文件，若用户未指定，CurveAdm 默认会以当前目录下的 `client.yaml` 作为客户端配置文件。
+**如何解决：** 映射 CurveBS 卷时需要指定客户端配置文件，用户可通过 `-c` 选项指定配置文件，若用户未指定，DingoAdm 默认会以当前目录下的 `client.yaml` 作为客户端配置文件。
 
 示例：
 
 ```shell
-$  curveadm map user:/volume --host client-host -c /path/to/client.yaml
+$  dingoadm map user:/volume --host client-host -c /path/to/client.yaml
 ```
 
 ## 221007
@@ -933,10 +933,10 @@ $  curveadm map user:/volume --host client-host -c /path/to/client.yaml
 
 **描述：**  未找到 ID 对应的客户端
 
-**如何解决：** 客户端 ID 可通过 `curveadm client status` 命令来查看，该命令显示的第一列即为客户端 ID：
+**如何解决：** 客户端 ID 可通过 `dingoadm client status` 命令来查看，该命令显示的第一列即为客户端 ID：
 
 ```shell
-$ curveadm client status
+$ dingoadm client status
 ```
 
 ```shell
@@ -952,22 +952,22 @@ c700e1f6acab  curvebs  client-host3  52554173a54f  Up 36 hours  {"user":"curve",
 示例：
 
 ```shell
-$ curveadm client enter 362d538778ad
+$ dingoadm client enter 362d538778ad
 ```
 
 ## 220000
 
-**类别：** [命令行选项][command-options]、[CurveFS 客户端选项][curvefs-client-options]
+**类别：** [命令行选项][command-options]、[DingoFS 客户端选项][dingofs-client-options]
 
-**描述：**  CurveFS 文件系统的挂载点必须为绝对路径
+**描述：**  DingoFS 文件系统的挂载点必须为绝对路径
 
-**如何解决：**  在挂载 CurveFS 文件系统时，指定的挂载点必须要求为绝对路径，详见[挂载 CurveFS 文件系统][mount]
+**如何解决：**  在挂载 DingoFS 文件系统时，指定的挂载点必须要求为绝对路径，详见[挂载 DingoFS 文件系统][mount]
 
 示例：
 
 ```shell
-$ curveadm curveadm mount /fs1 /mnt/test1 --host client-host  # 正确，/mnt/test1 为绝对路径
-$ curveadm curveadm mount /fs1 test1 --host client-host       # 错误，test1 为相对路径
+$ dingoadm dingoadm mount /fs1 /mnt/test1 --host client-host  # 正确，/mnt/test1 为绝对路径
+$ dingoadm dingoadm mount /fs1 test1 --host client-host       # 错误，test1 为相对路径
 ```
 
 ## 230000
@@ -976,27 +976,27 @@ $ curveadm curveadm mount /fs1 test1 --host client-host       # 错误，test1 �
 
 **描述：** 不支持的 playground 类型
 
-**如何解决：** 目前支持的 playground 类型为以下 2 个：`curvebs`、`curvefs`，用户需要在运行 playground 时通过 `--kind` 选项指定对应的类型
+**如何解决：** 目前支持的 playground 类型为以下 2 个：`curvebs`、`dingofs`，用户需要在运行 playground 时通过 `--kind` 选项指定对应的类型
 
 示例：
 ```shell
-$ curveadm playground run --kind curvebs                              # 正确，运行一个 CurveBS 的 playground
-$ curveadm playground run --kind curvefs --mountpoint /path/to/mount  # 正确，运行一个 CurveFS 的 playground，并指定对应的挂载点
-$ curveadm playground run                                             # 错误，未指定 playground 类型
+$ dingoadm playground run --kind curvebs                              # 正确，运行一个 CurveBS 的 playground
+$ dingoadm playground run --kind dingofs --mountpoint /path/to/mount  # 正确，运行一个 DingoFS 的 playground，并指定对应的挂载点
+$ dingoadm playground run                                             # 错误，未指定 playground 类型
 ```
 
 ## 230001
 
 **类别：** [命令行选项][command-options]、[playground 选项][playground-options]
 
-**描述：** 对于 CurveFS 类型的 playground，必须指定对应的挂载点
+**描述：** 对于 DingoFS 类型的 playground，必须指定对应的挂载点
 
-**如何解决：** 当运行 CurveFS 类型的 playground 时，用户需要通过 `--mountpoint` 选项来指定文件系统的挂载点
+**如何解决：** 当运行 DingoFS 类型的 playground 时，用户需要通过 `--mountpoint` 选项来指定文件系统的挂载点
 
 示例：
 ```shell
-$ curveadm playground run --kind curvefs --mountpoint /path/to/mount  # 正确，/path/to/mount 为挂载点
-$ curveadm playground run --kind curvefs                              # 错误，未指定相应的挂载点
+$ dingoadm playground run --kind dingofs --mountpoint /path/to/mount  # 正确，/path/to/mount 为挂载点
+$ dingoadm playground run --kind dingofs                              # 错误，未指定相应的挂载点
 ```
 
 ## 230002
@@ -1005,12 +1005,12 @@ $ curveadm playground run --kind curvefs                              # 错误�
 
 **描述：**  playground 的挂载点要求为绝对路径
 
-**如何解决：** 当运行 CurveFS 类型的 playground 时，用户通过 `--mountpoint` 选项指定的文件系统挂载点必须为绝对路径
+**如何解决：** 当运行 DingoFS 类型的 playground 时，用户通过 `--mountpoint` 选项指定的文件系统挂载点必须为绝对路径
 
 示例：
 ```shell
-$ curveadm playground run --kind curvefs --mountpoint /mnt/test  # 正确，/mnt/test 为有效挂载点
-$ curveadm playground run --kind curvefs --mountpoint test       # 错误，test 为无效挂载点
+$ dingoadm playground run --kind dingofs --mountpoint /mnt/test  # 正确，/mnt/test 为有效挂载点
+$ dingoadm playground run --kind dingofs --mountpoint test       # 错误，test 为无效挂载点
 ```
 
 ## 230003
@@ -1019,7 +1019,7 @@ $ curveadm playground run --kind curvefs --mountpoint test       # 错误，test
 
 **描述：**  playground 指定的挂载点不存在
 
-**如何解决：** 当运行 CurveFS 类型的 playground 时，用户通过 `--mountpoint` 选项指定的文件系统挂载点必须要求已存在于本机，若指定的挂载点未创建，用户需要在本机手动创建对应的挂载路径
+**如何解决：** 当运行 DingoFS 类型的 playground 时，用户通过 `--mountpoint` 选项指定的文件系统挂载点必须要求已存在于本机，若指定的挂载点未创建，用户需要在本机手动创建对应的挂载路径
 
 
 # 301000
@@ -1114,11 +1114,11 @@ global:
 
 ## 310000
 
-**类别：** [配置文件][configure]、[CurveAdm 配置文件][curveadm-configure]
+**类别：** [配置文件][configure]、[DingoAdm 配置文件][dingoadm-configure]
 
-**描述：** 解析 CurveAdm 配置文件失败
+**描述：** 解析 DingoAdm 配置文件失败
 
-**如何解决：** 在修改 CurveAdm 配置文件时，有可能引入了一些不符合规范的字段，用户可根据错误线索及错误日志来锁定不符合规范的字段，并进行相应的修正，详见[CurveAdm 配置文件][curveadm-configure-file]
+**如何解决：** 在修改 DingoAdm 配置文件时，有可能引入了一些不符合规范的字段，用户可根据错误线索及错误日志来锁定不符合规范的字段，并进行相应的修正，详见[DingoAdm 配置文件][dingoadm-configure-file]
 
 示例：
 ```ini
@@ -1135,11 +1135,11 @@ timeout = 10
 
 ## 311000
 
-**类别：** [配置文件][configure]、[CurveAdm 配置文件][curveadm-configure]
+**类别：** [配置文件][configure]、[DingoAdm 配置文件][dingoadm-configure]
 
-**描述：** CurveAdm 配置文件中的日志等级配置项无效
+**描述：** DingoAdm 配置文件中的日志等级配置项无效
 
-**如何解决：** 目前 CurveAdm 支持的日志等级为以下 4 个：`debug`、`info`、`warn`, `error`，用户可根据需求调整日志等级为对应的级别，详见[CurveAdm 配置文件][curveadm-configure-file]
+**如何解决：** 目前 DingoAdm 支持的日志等级为以下 4 个：`debug`、`info`、`warn`, `error`，用户可根据需求调整日志等级为对应的级别，详见[DingoAdm 配置文件][dingoadm-configure-file]
 
 示例：
 ```ini
@@ -1156,11 +1156,11 @@ timeout = 10
 
 ## 311001
 
-**类别：** [配置文件][configure]、[CurveAdm 配置文件][curveadm-configure]
+**类别：** [配置文件][configure]、[DingoAdm 配置文件][dingoadm-configure]
 
-**描述：** CurveAdm 配置文件中引入了不支持的配置项
+**描述：** DingoAdm 配置文件中引入了不支持的配置项
 
-**如何解决：** CurveAdm 配置文件中只可以填其支持的配置选项，当出现其他不支持的配置选项时，该错误码将会被报告，用户可根据错误线索去除那些不支持的配置项或进行修正，详见[CurveAdm 配置文件][curveadm-configure-file]
+**如何解决：** DingoAdm 配置文件中只可以填其支持的配置选项，当出现其他不支持的配置选项时，该错误码将会被报告，用户可根据错误线索去除那些不支持的配置项或进行修正，详见[DingoAdm 配置文件][dingoadm-configure-file]
 
 示例：
 ```ini
@@ -1186,7 +1186,7 @@ timeout = 10
 示例：
 
 ```shell
-$ curveadm hosts commit /path/to/hosts.yaml
+$ dingoadm hosts commit /path/to/hosts.yaml
 ```
 
 ## 320001
@@ -1397,7 +1397,7 @@ $ ls -l ~/.ssh/id_rsa
 
 **描述：** 主机配置文件中存在重复的主机
 
-**如何解决：** CurveAdm 以主机的 `host` 为键来查找主机的相应配置，用户需确保所有主机的 `host` 是独一无二的。当出现重复的主机 `host` 时，用户可根据错误线索来锁定哪些主机的 `host` 配置项重复了，并进行相应的修正，详见[主机管理][hosts]
+**如何解决：** DingoAdm 以主机的 `host` 为键来查找主机的相应配置，用户需确保所有主机的 `host` 是独一无二的。当出现重复的主机 `host` 时，用户可根据错误线索来锁定哪些主机的 `host` 配置项重复了，并进行相应的修正，详见[主机管理][hosts]
 
 示例：
 
@@ -1466,11 +1466,11 @@ hosts:
 示例：
 
 ```yaml
-kind: curvefs
+kind: dingofs
 global:
-  container_image: opencurvedocker/curvefs:latest
-  data_dir: /home/curve/curvefs/data/${service_role}
-  log_dir: /home/curve/curvefs/logs/${service_role}
+  container_image: opencurvedocker/dingofs:latest
+  data_dir: /home/curve/dingofs/data/${service_role}
+  log_dir: /home/curve/dingofs/logs/${service_role}
 
 etcd_services:
   config:
@@ -1492,11 +1492,11 @@ etcd_services:
 示例：
 
 ```yaml
-kind: curvefs
+kind: dingofs
 global:
-  container_image: opencurvedocker/curvefs:latest
-  data_dir: /home/curve/curvefs/data/${service_role}
-  log_dir: /home/curve/curvefs/logs/${service_role}
+  container_image: opencurvedocker/dingofs:latest
+  data_dir: /home/curve/dingofs/data/${service_role}
+  log_dir: /home/curve/dingofs/logs/${service_role}
 
 etcd_services:
   config:
@@ -1518,12 +1518,12 @@ etcd_services:
 示例：
 
 ```yaml
-kind: curvefs
+kind: dingofs
 global:
   variable:
     name: curve    # 正确
     age: 18        # 正确
-    name: curvefs  # 错误，变量重复定义
+    name: dingofs  # 错误，变量重复定义
 ...
 ```
 
@@ -1538,7 +1538,7 @@ global:
 示例：
 
 ```yaml
-kind: curvefs
+kind: dingofs
 global:
   variable:
     from: ${to}
@@ -1594,7 +1594,7 @@ etcd_services:
 
 **描述：** 计算集群拓扑创建的哈希值失败
 
-**如何解决：** 这个错误属于代码逻辑错误，正常情况下不应该报告给用户，若用户收到该错误码，代表该版本 CurveAdm 代码逻辑存在问题，用户可通过以下 2 种方法反馈该问题：
+**如何解决：** 这个错误属于代码逻辑错误，正常情况下不应该报告给用户，若用户收到该错误码，代表该版本 DingoAdm 代码逻辑存在问题，用户可通过以下 2 种方法反馈该问题：
 
 * [提交 issue][issue]
 
@@ -1609,7 +1609,7 @@ etcd_services:
 
 **描述：** 不支持的集群类型
 
-**如何解决：** 用户需在集群拓扑文件中指定该集群的正确类型。若部署 CurveBS 集群，则需指定 `kind` 配置项为 `curvebs`, 若部署 CurveFS 集群，则需指定 `kind` 配置项为 `curvefs`。详见[集群拓扑][topology]
+**如何解决：** 用户需在集群拓扑文件中指定该集群的正确类型。若部署 CurveBS 集群，则需指定 `kind` 配置项为 `curvebs`, 若部署 DingoFS 集群，则需指定 `kind` 配置项为 `dingofs`。详见[集群拓扑][topology]
 
 CurveBS 集群拓扑示例：
 
@@ -1618,10 +1618,10 @@ kind: curvebs
 ...
 ```
 
-CurveFS 集群拓扑示例：
+DingoFS 集群拓扑示例：
 
 ```yaml
-kind: curvefs
+kind: dingofs
 ...
 ```
 
@@ -1638,23 +1638,23 @@ kind: curvefs
 > 以下的集群拓扑文件中不存在任何服务
 
 ```yaml
-kind: curvefs
+kind: dingofs
 global:
-  container_image: opencurvedocker/curvefs:latest
-  data_dir: /home/curve/curvefs/data/${service_role}
-  log_dir: /home/curve/curvefs/logs/${service_role}
+  container_image: opencurvedocker/dingofs:latest
+  data_dir: /home/curve/dingofs/data/${service_role}
+  log_dir: /home/curve/dingofs/logs/${service_role}
 ```
 
 正确示例：
 
-> 以下的集群拓扑文件中包含了 curvefs 所需的所有服务（etcd、mds、metaserver）
+> 以下的集群拓扑文件中包含了 dingofs 所需的所有服务（etcd、mds、metaserver）
 
 ```yaml
-kind: curvefs
+kind: dingofs
 global:
-  container_image: opencurvedocker/curvefs:latest
-  data_dir: /home/curve/curvefs/data/${service_role}
-  log_dir: /home/curve/curvefs/logs/${service_role}
+  container_image: opencurvedocker/dingofs:latest
+  data_dir: /home/curve/dingofs/data/${service_role}
+  log_dir: /home/curve/dingofs/logs/${service_role}
 
 etcd_services:
   config:
@@ -1740,7 +1740,7 @@ global:
 
 **描述：** 集群拓扑文件中存在重复的服务 ID
 
-**如何解决：** 这个错误属于代码逻辑错误，正常情况下不应该报告给用户，若用户收到该错误码，代表该版本 CurveAdm 代码逻辑存在问题，用户可通过以下 2 种方法反馈该问题：
+**如何解决：** 这个错误属于代码逻辑错误，正常情况下不应该报告给用户，若用户收到该错误码，代表该版本 DingoAdm 代码逻辑存在问题，用户可通过以下 2 种方法反馈该问题：
 
 * [提交 issue][issue]
 
@@ -1946,16 +1946,16 @@ chunkserver_services:
 
 **描述：** 每一次扩容 metaserver 服务时需要至少新增 3 台主机来分布 zone
 
-**如何解决：** 对于 metaserver 服务来说，每次扩容都会新增一个逻辑池，新增的服务都位于该逻辑池中，请确保每次扩容至少增加 3 台以上的主机，否则 CurveFS 将没有足够的主机用来放置 3 副本。**特别需要注意**的是，3 台主机可以为同一主机，只要 `deploy` 中新增 3 个以上的 `host` 即可，即使他们实际指向同一台物理主机，详见[扩容集群][scale-curve]
+**如何解决：** 对于 metaserver 服务来说，每次扩容都会新增一个逻辑池，新增的服务都位于该逻辑池中，请确保每次扩容至少增加 3 台以上的主机，否则 DingoFS 将没有足够的主机用来放置 3 副本。**特别需要注意**的是，3 台主机可以为同一主机，只要 `deploy` 中新增 3 个以上的 `host` 即可，即使他们实际指向同一台物理主机，详见[扩容集群][scale-curve]
 
 正确示例：
 
 > 新增 debian10-004、debian10-005、debian10-006 3 台主机
 
 ```yaml
-kind: curvefs
+kind: dingofs
 global:
-  container_image: opencurvedocker/curvefs:latest
+  container_image: opencurvedocker/dingofs:latest
   variable:
     machine1: debian10-001
     machine2: debian10-002
@@ -1985,9 +1985,9 @@ metaserver_services:
 > 只新增 debian10-004 这一台主机
 
 ```yaml
-kind: curvefs
+kind: dingofs
 global:
-  container_image: opencurvedocker/curvefs:latest
+  container_image: opencurvedocker/dingofs:latest
   variable:
     machine1: debian10-001
     machine2: debian10-002
@@ -2136,7 +2136,7 @@ chunkserver_services:
 
 **描述：** 未找到格式化配置文件
 
-**如何解决：** 用户在执行格式化时需通过 `-f` 选项指定格式化配置文件，若用户没有指定，CurveAdm 默认使用当前目录下的 `format.yaml` 作为格式化配置文件。请确保对应的格式化配置文件存在，详见[格式化磁盘][format-disk]
+**如何解决：** 用户在执行格式化时需通过 `-f` 选项指定格式化配置文件，若用户没有指定，DingoAdm 默认使用当前目录下的 `format.yaml` 作为格式化配置文件。请确保对应的格式化配置文件存在，详见[格式化磁盘][format-disk]
 
 
 ## 340001
@@ -2269,7 +2269,7 @@ disk:
 
 **描述：** 解析客户端配置文件失败
 
-**如何解决：** 客户端配置文件中有可能出现了不符合规范的配置项，用户可根据错误线索锁定具体的错误，并对其进行修正，详见[CurveBS 客户端配置文件][curvebs-client-configure]、[CurveFS 客户端配置文件][curvefs-client-configure]
+**如何解决：** 客户端配置文件中有可能出现了不符合规范的配置项，用户可根据错误线索锁定具体的错误，并对其进行修正，详见[CurveBS 客户端配置文件][curvebs-client-configure]、[DingoFS 客户端配置文件][dingofs-client-configure]
 
 
 ## 350001
@@ -2278,7 +2278,7 @@ disk:
 
 **描述：** 解析客户端配置文件中的变量出错
 
-**如何解决：** 这个错误属于代码逻辑错误，正常情况下不应该报告给用户，若用户收到该错误码，代表该版本 CurveAdm 代码逻辑存在问题，用户可通过以下 2 种方法反馈该问题：
+**如何解决：** 这个错误属于代码逻辑错误，正常情况下不应该报告给用户，若用户收到该错误码，代表该版本 DingoAdm 代码逻辑存在问题，用户可通过以下 2 种方法反馈该问题：
 
 * [提交 issue][issue]
 
@@ -2292,7 +2292,7 @@ disk:
 
 **描述：** 不支持的客户端配置文件类别
 
-**如何解决：** 用户需要根据部署的客户端类型，在配置文件 `client.yaml` 中填写对应的 `kind` 配置项，来表明该配置文件的类型。如 CurveBS 的 `kind` 应为 `curvebs`，而 CurveFS 则为 `curvefs`
+**如何解决：** 用户需要根据部署的客户端类型，在配置文件 `client.yaml` 中填写对应的 `kind` 配置项，来表明该配置文件的类型。如 CurveBS 的 `kind` 应为 `curvebs`，而 DingoFS 则为 `dingofs`
 
 CurveBS 客户端配置文件示例：
 
@@ -2301,10 +2301,10 @@ kind: curvebs
 ...
 ```
 
-CurveFS 客户端配置文件示例：
+DingoFS 客户端配置文件示例：
 
 ```yaml
-kind: curvefs
+kind: dingofs
 ...
 ```
 
@@ -2335,14 +2335,14 @@ kind: curvebs
 
 **类别：** [配置文件][configure]、[客户端配置文件][client-configure]
 
-**描述：** 进行 mount 操作时需要指定 `curvefs` 类型的客户端配置文件
+**描述：** 进行 mount 操作时需要指定 `dingofs` 类型的客户端配置文件
 
-**如何解决：** 用户需要在客户端配置文件中指定 `kind` 配置项为 `curvefs`
+**如何解决：** 用户需要在客户端配置文件中指定 `kind` 配置项为 `dingofs`
 
 client.yaml 示例：
 
 ```yaml
-kind: curvefs
+kind: dingofs
 ...
 ```
 
@@ -2352,10 +2352,10 @@ kind: curvefs
 
 **描述：** 客户端配置文件中的 MDS 监听地址是无效的
 
-**如何解决：** 用户可通过 `curveadm status` 命令查看集群 MDS 的监听地址，并将其填入客户端配置文件中
+**如何解决：** 用户可通过 `dingoadm status` 命令查看集群 MDS 的监听地址，并将其填入客户端配置文件中
 
 ```shell
-$ curveadm status
+$ dingoadm status
 Get Service Status: [OK]
 
 cluster name      : my-cluster
@@ -2372,10 +2372,10 @@ mds.listen.addr: 10.0.1.1:6700,10.0.1.2:6700,10.0.1.3:6700
 ...
 ```
 
-CurveFS 客户端配置文件示例：
+DingoFS 客户端配置文件示例：
 
 ```yaml
-kind: curvefs
+kind: dingofs
 mdsOpt.rpcRetryOpt.addrs: 10.0.1.1:6700,10.0.1.2:6700,10.0.1.3:6700
 ...
 ```
@@ -2392,7 +2392,7 @@ mdsOpt.rpcRetryOpt.addrs: 10.0.1.1:6700,10.0.1.2:6700,10.0.1.3:6700
 显示当前已导入主机列表
 
 ```shell
-$ curveadm hosts ls
+$ dingoadm hosts ls
 ```
 
 ```shell
@@ -2407,7 +2407,7 @@ client-host   10.0.1.4  curve  22    /home/curve/.ssh/id_rsa  Y              adm
 配置文件中使用主机示例：
 
 ```yaml
-kind: curvefs
+kind: dingofs
 global:
   variable:
     machine1: server-host1  # 正确，server-host1 主机已被导入
@@ -2420,8 +2420,8 @@ global:
 命令行中使用主机示例：
 
 ```shell
-$ curveadm curveadm mount /fs1 test1 --host client-host   # 正确，client-host 主机已被导入
-$ curveadm curveadm mount /fs1 test1 --host client-host2  # 错误，client-host 主机未被导入
+$ dingoadm dingoadm mount /fs1 test1 --host client-host   # 正确，client-host 主机已被导入
+$ dingoadm dingoadm mount /fs1 test1 --host client-host2  # 错误，client-host 主机未被导入
 ```
 
 ## 410001
@@ -2436,12 +2436,12 @@ $ curveadm curveadm mount /fs1 test1 --host client-host2  # 错误，client-host
 
 ##### 1. 添加 'my-cluster' 集群，并指定集群拓扑文件
 ```shell
-$ curveadm cluster add my-cluster -f topology.yaml
+$ dingoadm cluster add my-cluster -f topology.yaml
 ```
 
 ##### 2. 切换 'my-cluster' 集群为当前管理集群
 ```shell
-$ curveadm cluster checkout my-cluster
+$ dingoadm cluster checkout my-cluster
 ```
 
 ## 410002
@@ -2450,7 +2450,7 @@ $ curveadm cluster checkout my-cluster
 
 **描述：** 没有主机或磁盘列表用于格式化
 
-**如何解决：** CurveAdm 在解析完格式化配置文件后，并未发现任何用于格式化的主机或列表，出现此类情况是由于用户提供的格式化配置文件未按规定格式填写，用户可参见[磁盘格式化][format-disk]来准备磁盘格式化配置文件
+**如何解决：** DingoAdm 在解析完格式化配置文件后，并未发现任何用于格式化的主机或列表，出现此类情况是由于用户提供的格式化配置文件未按规定格式填写，用户可参见[磁盘格式化][format-disk]来准备磁盘格式化配置文件
 
 示例：
 
@@ -2471,7 +2471,7 @@ disk:
 
 **描述：** 获取磁盘 UUID 失败
 
-**如何解决：** 在进行磁盘格式化的时候，CurveAdm 会尝试去获取磁盘的 UUID，以用来将相应的磁盘挂载点记录添加到 `fstab` 文件中，用户可根据错误码提供的错误线索以及查看对应的日志文件来排除相应的问题
+**如何解决：** 在进行磁盘格式化的时候，DingoAdm 会尝试去获取磁盘的 UUID，以用来将相应的磁盘挂载点记录添加到 `fstab` 文件中，用户可根据错误码提供的错误线索以及查看对应的日志文件来排除相应的问题
 
 ## 410004
 
@@ -2524,7 +2524,7 @@ disk:
 
 **描述：** 未找到服务对应的容器 ID
 
-**如何解决：** 这个错误属于代码逻辑错误，正常情况下不应该报告给用户，若用户收到该错误码，代表该版本 CurveAdm 代码逻辑存在问题，用户可通过以下 2 种方法反馈该问题：
+**如何解决：** 这个错误属于代码逻辑错误，正常情况下不应该报告给用户，若用户收到该错误码，代表该版本 DingoAdm 代码逻辑存在问题，用户可通过以下 2 种方法反馈该问题：
 
 * [提交 issue][issue]
 
@@ -2538,7 +2538,7 @@ disk:
 
 **描述：** 集群已存在
 
-**如何解决：** 用户在新增集群时，指定的集群名已经存在。用户可通过 `curveadm cluster ls` 查看已经存在的集群列表，并指定一个未存在的集群名进行添加
+**如何解决：** 用户在新增集群时，指定的集群名已经存在。用户可通过 `dingoadm cluster ls` 查看已经存在的集群列表，并指定一个未存在的集群名进行添加
 
 ## 410010
 
@@ -2546,7 +2546,7 @@ disk:
 
 **描述：** 未找到指定集群
 
-**如何解决：** 用户在切换集群、删除集群等操作时需确保指定的集群已存在，用户可通过 `curveadm cluster ls` 查看已存在的集群列表
+**如何解决：** 用户在切换集群、删除集群等操作时需确保指定的集群已存在，用户可通过 `dingoadm cluster ls` 查看已存在的集群列表
 
 ## 410011
 
@@ -2560,14 +2560,14 @@ disk:
 
 #### 1. 清理集群服务
 ```shell
-$ curveadm stop
-$ curveadm clean
+$ dingoadm stop
+$ dingoadm clean
 ```
 
 #### 2. 删除集群
 
 ```shell
-$ curveadm cluster rm my-cluster
+$ dingoadm cluster rm my-cluster
 ```
 
 ## 410012
@@ -2576,7 +2576,7 @@ $ curveadm cluster rm my-cluster
 
 **描述：** 不支持的配置类型
 
-**如何解决：** 这个错误属于代码逻辑错误，正常情况下不应该报告给用户，若用户收到该错误码，代表该版本 CurveAdm 代码逻辑存在问题，用户可通过以下 2 种方法反馈该问题：
+**如何解决：** 这个错误属于代码逻辑错误，正常情况下不应该报告给用户，若用户收到该错误码，代表该版本 DingoAdm 代码逻辑存在问题，用户可通过以下 2 种方法反馈该问题：
 
 * [提交 issue][issue]
 
@@ -2590,7 +2590,7 @@ $ curveadm cluster rm my-cluster
 
 **描述：** 位置的任务类型
 
-**如何解决：** 这个错误属于代码逻辑错误，正常情况下不应该报告给用户，若用户收到该错误码，代表该版本 CurveAdm 代码逻辑存在问题，用户可通过以下 2 种方法反馈该问题：
+**如何解决：** 这个错误属于代码逻辑错误，正常情况下不应该报告给用户，若用户收到该错误码，代表该版本 DingoAdm 代码逻辑存在问题，用户可通过以下 2 种方法反馈该问题：
 
 * [提交 issue][issue]
 
@@ -2605,12 +2605,12 @@ $ curveadm cluster rm my-cluster
 
 **描述：** 需停止的服务对应的容器已被删除
 
-**如何解决：** CurveAdm 在停止服务时，发现其对应的容器已被删除，造成这一情况的原因一般是用户手动删除了指定的容器或其他原因导致容器被清理。如果接下来用户打算清理集群，那么可以忽略这个错误，否则用户可以需要重新使用部署命令来重新创建这个服务
+**如何解决：** DingoAdm 在停止服务时，发现其对应的容器已被删除，造成这一情况的原因一般是用户手动删除了指定的容器或其他原因导致容器被清理。如果接下来用户打算清理集群，那么可以忽略这个错误，否则用户可以需要重新使用部署命令来重新创建这个服务
 
 示例：
 
 ```shell
-$ curveadm deploy -k
+$ dingoadm deploy -k
 ```
 
 部署命令为幂等操作，可重复使用
@@ -2621,19 +2621,19 @@ $ curveadm deploy -k
 
 **描述：** 服务对应的容器处于不正常状态
 
-**如何解决：** 用户可通过错误线索来锁定哪个服务容器处于不正常状态，并查看该服务对应的日志来排除相应的问题来使服务恢复正常。服务对应的日志目录可通过 `curveadm status -v` 命令来查看
+**如何解决：** 用户可通过错误线索来锁定哪个服务容器处于不正常状态，并查看该服务对应的日志来排除相应的问题来使服务恢复正常。服务对应的日志目录可通过 `dingoadm status -v` 命令来查看
 
 示例：
 
 ```shell
-$ curveadm status -v
+$ dingoadm status -v
 ```
 
 ```shell
 Get Service Status: [OK]
 
 cluster name      : my-cluster
-cluster kind      : curvefs
+cluster kind      : dingofs
 cluster mds addr  : 10.0.1.1:6700,10.0.1.2:6700,10.0.1.3:6700
 cluster mds leader: 10.0.1.1:6700 / 6d7a415caf90
 
@@ -2656,7 +2656,7 @@ c81fa5a0c805  metaserver  debian10-002  1/1       9c6d16f787c0  Up 29 hours  680
 
 **描述：** 编码集群逻辑池 JSON 字符串失败
 
-**如何解决：** 这个错误属于代码逻辑错误，正常情况下不应该报告给用户，若用户收到该错误码，代表该版本 CurveAdm 代码逻辑存在问题，用户可通过以下 2 种方法反馈该问题：
+**如何解决：** 这个错误属于代码逻辑错误，正常情况下不应该报告给用户，若用户收到该错误码，代表该版本 DingoAdm 代码逻辑存在问题，用户可通过以下 2 种方法反馈该问题：
 
 * [提交 issue][issue]
 
@@ -2670,19 +2670,19 @@ c81fa5a0c805  metaserver  debian10-002  1/1       9c6d16f787c0  Up 29 hours  680
 
 **描述：** 等待 mds 服务选主成功超时
 
-**如何解决：** 在创建集群物理池、逻辑池时需要等待 mds 选主成功之后才能执行，目前我们最长等待 20 秒。用户可通过 `curveadm status` 确定成功选主后再重新执行一下部署操作即可。若 mds 长时间未选主，有可能是 etcd 或 mds 服务出现异常，用户需根据服务日志来进一步排查问题
+**如何解决：** 在创建集群物理池、逻辑池时需要等待 mds 选主成功之后才能执行，目前我们最长等待 20 秒。用户可通过 `dingoadm status` 确定成功选主后再重新执行一下部署操作即可。若 mds 长时间未选主，有可能是 etcd 或 mds 服务出现异常，用户需根据服务日志来进一步排查问题
 
 示例：
 
 ```shell
-$ curveadm status -v
+$ dingoadm status -v
 ```
 
 ```shell
 Get Service Status: [OK]
 
 cluster name      : my-cluster
-cluster kind      : curvefs
+cluster kind      : dingofs
 cluster mds addr  : 10.0.1.1:6700,10.0.1.2:6700,10.0.1.3:6700
 cluster mds leader: 10.0.1.1:6700 / 6d7a415caf90  # 此时代表 mds 服务已成功选主
 
@@ -2727,7 +2727,7 @@ c81fa5a0c805  metaserver  debian10-002  1/1       9c6d16f787c0  Up 29 hours  680
 
 **描述：** 无效的磁盘使用量
 
-**如何解决：** 在查看格式化进度时，CurveAdm 会通过 `df` 命令获取磁盘的使用量，而获取到的使用量是无效的，此类错误大部分是系统环境造成的，用户可根据错误线索和查看对应的日志来进行排查
+**如何解决：** 在查看格式化进度时，DingoAdm 会通过 `df` 命令获取磁盘的使用量，而获取到的使用量是无效的，此类错误大部分是系统环境造成的，用户可根据错误线索和查看对应的日志来进行排查
 
 ## 410021
 
@@ -2743,10 +2743,10 @@ c81fa5a0c805  metaserver  debian10-002  1/1       9c6d16f787c0  Up 29 hours  680
 
 **描述：** 未找到 ID 对应的客户端
 
-**如何解决：** 用户在使用 `support` 命令上报服务、客户端相关日志时，通过 `-c` 命令指定客户端 ID，用户需确保该 ID 对应的客户端存在。用户可通过 `curveadm client status` 获取客户端 ID
+**如何解决：** 用户在使用 `support` 命令上报服务、客户端相关日志时，通过 `-c` 命令指定客户端 ID，用户需确保该 ID 对应的客户端存在。用户可通过 `dingoadm client status` 获取客户端 ID
 
 ```shell
-$ curveadm client status
+$ dingoadm client status
 ```
 
 ```shell
@@ -2805,7 +2805,7 @@ c700e1f6acab  curvebs  client-host3  52554173a54f  Up 36 hours  {"user":"curve",
 
 **描述：** 解码卷的部署信息失败
 
-**如何解决：** 这个错误属于代码逻辑错误，正常情况下不应该报告给用户，若用户收到该错误码，代表该版本 CurveAdm 代码逻辑存在问题，用户可通过以下 2 种方法反馈该问题：
+**如何解决：** 这个错误属于代码逻辑错误，正常情况下不应该报告给用户，若用户收到该错误码，代表该版本 DingoAdm 代码逻辑存在问题，用户可通过以下 2 种方法反馈该问题：
 
 * [提交 issue][issue]
 
@@ -2839,15 +2839,15 @@ c700e1f6acab  curvebs  client-host3  52554173a54f  Up 36 hours  {"user":"curve",
 
 ## 430000
 
-**类别：** [通用逻辑][common-logic]、[CurveFS 客户端相关][curvefs-client-logic]
+**类别：** [通用逻辑][common-logic]、[DingoFS 客户端相关][dingofs-client-logic]
 
 **描述：** 主机上的路径已被挂载
 
-**如何解决：** 用户需通过 `curveadm umount` 命令卸载该挂载点后，再进行重新挂载，详见[卸载文件系统][umount]
+**如何解决：** 用户需通过 `dingoadm umount` 命令卸载该挂载点后，再进行重新挂载，详见[卸载文件系统][umount]
 
 ## 430001
 
-**类别：** [通用逻辑][common-logic]、[CurveFS 客户端相关][curvefs-client-logic]
+**类别：** [通用逻辑][common-logic]、[DingoFS 客户端相关][dingofs-client-logic]
 
 **描述：** 创建文件系统失败
 
@@ -2855,17 +2855,17 @@ c700e1f6acab  curvebs  client-host3  52554173a54f  Up 36 hours  {"user":"curve",
 
 ## 430002
 
-**类别：** [通用逻辑][common-logic]、[CurveFS 客户端相关][curvefs-client-logic]
+**类别：** [通用逻辑][common-logic]、[DingoFS 客户端相关][dingofs-client-logic]
 
-**描述：** 挂载 CurveFS 文件系统失败
+**描述：** 挂载 DingoFS 文件系统失败
 
 **如何解决：** 一般造成该错误的原因是用户填写的 S3 信息错误导致创建文件系统失败，从而导致挂载文件系统失败，用户可检查客户端配置文件中 S3 相关的配置项是否正确。关于这个错误码，我们后续会做进一步拆分，帮助用户更好定位问题
 
 ## 430003
 
-**类别：** [通用逻辑][common-logic]、[CurveFS 客户端相关][curvefs-client-logic]
+**类别：** [通用逻辑][common-logic]、[DingoFS 客户端相关][dingofs-client-logic]
 
-**描述：** 卸载 CurveFS 文件系统失败
+**描述：** 卸载 DingoFS 文件系统失败
 
 **如何解决：** 用户需要根据错误线索和查看对应的错误日志来锁定具体的错误，并进行相应的排查
 
@@ -2875,7 +2875,7 @@ c700e1f6acab  curvebs  client-host3  52554173a54f  Up 36 hours  {"user":"curve",
 
 **描述：** 获取系统发行版信息失败
 
-**如何解决：** 目前我们 PolarFS 只支持安装在 `debian10` 系统上，CurveAdm 会提前去获取安装主机的系统发行版信息。用户可根据错误线索和查看相应的错误日志来锁定具体的错误，并进行排查
+**如何解决：** 目前我们 PolarFS 只支持安装在 `debian10` 系统上，DingoAdm 会提前去获取安装主机的系统发行版信息。用户可根据错误线索和查看相应的错误日志来锁定具体的错误，并进行排查
 
 ## 440001
 
@@ -2902,7 +2902,7 @@ c700e1f6acab  curvebs  client-host3  52554173a54f  Up 36 hours  {"user":"curve",
 **如何解决：** 在删除 playground 时，需要指定 playground 的名称，用户可通过 `playground ls` 命令查看所有的 playground 列表，并指定相应的 playground 名称进行删除
 
 ```shell
-$ curveadm playground ls
+$ dingoadm playground ls
 ```
 
 ```shell
@@ -2917,7 +2917,7 @@ Id  Name                           Create Time          Status
 示例：
 
 ```shell
-$ curveadm playground rm playground-curvebs-1661257926
+$ dingoadm playground rm playground-curvebs-1661257926
 ```
 
 ## 500000
@@ -3004,14 +3004,14 @@ global:
 
 **描述：** 拓扑文件中日志目录和数据目录必须为绝对路径
 
-**如何解决：** 用户需确保拓扑文件中 `log_dir`、`data_dir` 这 2 个目录配置项的值为绝对路径。用户可根据错误线索锁定哪一个配置项不符合要求，并对其进行修改，详见[CurveBS 重要配置项][curvebs-important-configure]、[CurveFS 重要配置项][curvefs-important-configure]
+**如何解决：** 用户需确保拓扑文件中 `log_dir`、`data_dir` 这 2 个目录配置项的值为绝对路径。用户可根据错误线索锁定哪一个配置项不符合要求，并对其进行修改，详见[CurveBS 重要配置项][curvebs-important-configure]、[DingoFS 重要配置项][dingofs-important-configure]
 
 示例：
 
 ```yaml
-kind: curvefs
+kind: dingofs
 global:
-  log_dir: /curvefs/logs/${service_role}  # 正确
+  log_dir: /dingofs/logs/${service_role}  # 正确
   data_dir: ~/data/${service_role}        # 错误
 ...
 ```
@@ -3340,7 +3340,7 @@ snapshotclone_services:
 > 该拓扑文件中存在 3 个 metaserver 服务实例
 
 ```yaml
-kind: curvefs
+kind: dingofs
 global:
   variable:
     machine1: server-host1
@@ -3365,7 +3365,7 @@ metaserver_services:
 > 该拓扑文件中只存在 2 个 metaserver 服务实例
 
 ```yaml
-kind: curvefs
+kind: dingofs
 global:
   variable:
     machine1: server-host1
@@ -3618,7 +3618,7 @@ snapshotclone_services:
 > 该拓扑文件中存在 3 个 metaserver 服务实例，并且拥有 server-host{1,2,3} 3 台主机
 
 ```yaml
-kind: curvefs
+kind: dingofs
 global:
   variable:
     machine1: server-host1
@@ -3668,7 +3668,7 @@ metaserver_services:
 
 **描述：** SSH 连接失败
 
-**如何解决：** 当出现 SSH 连接问题时，你可以根据主机的相应配置， 在本地手动模拟 curveadm 的连接操作，以此来排查相应问题，详见[主机管理][hosts]
+**如何解决：** 当出现 SSH 连接问题时，你可以根据主机的相应配置， 在本地手动模拟 dingoadm 的连接操作，以此来排查相应问题，详见[主机管理][hosts]
 
 ```shell
 $ ssh <user>@<hostname> -p <ssh_port> -i <private_key_file>
@@ -3688,7 +3688,7 @@ $ ssh <user>@<hostname> -p <ssh_port> -i <private_key_file>
 
 **描述：** 主机上的 hostname 无法被解析
 
-**如何解决：** CurveAdm 以以下命令探测当前物理主机的 hostname 能否被解析，若主机名能被解析，增该 `ping` 执行成功
+**如何解决：** DingoAdm 以以下命令探测当前物理主机的 hostname 能否被解析，若主机名能被解析，增该 `ping` 执行成功
 
 ```shell
 $ ping $(hostname)
@@ -3707,7 +3707,7 @@ $ vim /etc/hosts
 
 **描述：** 创建目录没有权限
 
-**如何解决：** CurveAdm 会尝试在部署服务的主机上以执行用户去创建 `log_dir`、`data_dir`，关于执行用户详见[主机管理][hosts]。当出现这类情况下，用户需要根据错误线索和查看对应的错误日志锁定具体拥有权限的日志目录，并手动更改其权限
+**如何解决：** DingoAdm 会尝试在部署服务的主机上以执行用户去创建 `log_dir`、`data_dir`，关于执行用户详见[主机管理][hosts]。当出现这类情况下，用户需要根据错误线索和查看对应的错误日志锁定具体拥有权限的日志目录，并手动更改其权限
 
 ## 520003
 
@@ -3715,7 +3715,7 @@ $ vim /etc/hosts
 
 **描述：** 没有权限执行 docker 命令
 
-**如何解决：** CurveAdm 会尝试在部署服务的主机上以执行用户去运行 `sudo docker info`， 关于执行用户详见[主机管理][hosts]。 当出现这类情况下，用户需要根据错误线索和查看对应的错误日志锁定具体权限问题，并手动修改用户的执行权限或修改执行用户。此外，如果用户想去除 `sudo`，可修改 CurveAdm 配置文件中的 `sudo_alias` 配置项，将其设置为空即可，详见[CurveAdm 配置文件][curveadm-configure-file]
+**如何解决：** DingoAdm 会尝试在部署服务的主机上以执行用户去运行 `sudo docker info`， 关于执行用户详见[主机管理][hosts]。 当出现这类情况下，用户需要根据错误线索和查看对应的错误日志锁定具体权限问题，并手动修改用户的执行权限或修改执行用户。此外，如果用户想去除 `sudo`，可修改 DingoAdm 配置文件中的 `sudo_alias` 配置项，将其设置为空即可，详见[DingoAdm 配置文件][dingoadm-configure-file]
 
 示例：
 
@@ -3770,7 +3770,7 @@ chunkserver_services:
 
 **描述：** 未加载内核 fuse 模块
 
-**如何解决：** CurveFS 客户端依赖内核 `fuse` 模块，若当前操作系统没有该模块，用户需自行编译并将其导入
+**如何解决：** DingoFS 客户端依赖内核 `fuse` 模块，若当前操作系统没有该模块，用户需自行编译并将其导入
 
 # 540000
 
@@ -3790,8 +3790,8 @@ Error-Code: 540000
 Error-Description: port is already in use
 Error-Clue: host=server-host1, port=7700
 How to Solve:
-  * Website: https://github.com/opencurve/curveadm/wiki/errno#540000
-  * Log: /home/nbs/.curveadm/logs/curveadm-2022-08-25_10-19-39.log
+  * Website: https://github.com/opencurve/dingoadm/wiki/errno#540000
+  * Log: /home/nbs/.dingoadm/logs/dingoadm-2022-08-25_10-19-39.log
   * WeChat: opencurve_bot
 ```
 
@@ -3801,7 +3801,7 @@ How to Solve:
 
 **描述：** 对应主机无法到达
 
-**如何解决：** CurveAdm 在需要连通的服务之间会通过 `ping` 来探测其网络连通性，当出现网络不联通时，用户需根据错误线索和查看相应的日志锁定哪些主机之间的网络是不联通的，并解决之
+**如何解决：** DingoAdm 在需要连通的服务之间会通过 `ping` 来探测其网络连通性，当出现网络不联通时，用户需根据错误线索和查看相应的日志锁定哪些主机之间的网络是不联通的，并解决之
 
 # 540002
 
@@ -3809,7 +3809,7 @@ How to Solve:
 
 **描述：** 无法连接虚拟服务的地址
 
-**如何解决：** CurveAdm 为检测防火墙是否禁止拓扑文件中服务监听的地址访问，会预先在各主机上启动一批相同监听地址的虚拟服务，并在需要互相访问的主机之间利用 `telnet` 来检测其连通性。当用户收到该错误码时，用户需要根据错误线索快速锁定哪台主机的哪些服务端口被禁止访问，并调整相应的防火墙规则
+**如何解决：** DingoAdm 为检测防火墙是否禁止拓扑文件中服务监听的地址访问，会预先在各主机上启动一批相同监听地址的虚拟服务，并在需要互相访问的主机之间利用 `telnet` 来检测其连通性。当用户收到该错误码时，用户需要根据错误线索快速锁定哪台主机的哪些服务端口被禁止访问，并调整相应的防火墙规则
 
 ## 550000
 
@@ -3861,25 +3861,25 @@ chunkserver_services:
 ```
 
 ```shell
-$ curveadm commit topology.yaml
+$ dingoadm commit topology.yaml
 ```
 
 ##### 方案二： 格式化磁盘以生成 chunkfile pool
 
-详见[格式化磁盘][format-disk]。**特别需要注意**的是，`format` 命令只是启动后台格式化进程，并不意味着格式化已完成，用户需要通过 `curveadm format --status` 命令查看所有的磁盘都已格式化完成，再进行部署。
+详见[格式化磁盘][format-disk]。**特别需要注意**的是，`format` 命令只是启动后台格式化进程，并不意味着格式化已完成，用户需要通过 `dingoadm format --status` 命令查看所有的磁盘都已格式化完成，再进行部署。
 
 ## 570000
 
 **类别：** [预检][precheck]、[客户端预检][others-precheck]
 
-**描述：** CurveFS 客户端配置文件中的 `s3.ak` 配置项是无效的
+**描述：** DingoFS 客户端配置文件中的 `s3.ak` 配置项是无效的
 
-**如何解决：** 如果你以 S3 作为 CurveFS 的数据存储后端，需要在客户端的配置文件中指定对应 S3 的相关配置，请确保 `s3.ak`、`s3.sk`、`s3.endpoint`、`s3.bucket_name` 这 4 个配置项有效且正确
+**如何解决：** 如果你以 S3 作为 DingoFS 的数据存储后端，需要在客户端的配置文件中指定对应 S3 的相关配置，请确保 `s3.ak`、`s3.sk`、`s3.endpoint`、`s3.bucket_name` 这 4 个配置项有效且正确
 
 client.yaml 示例：
 
 ```yaml
-kind: curvefs
+kind: dingofs
 s3.ak: 0123456789abcdefghijklmnopqrstuv
 s3.sk: abcdefghijklmnopqrstuv0123456789
 s3.endpoint: nos-eastchina1.126.net
@@ -3891,14 +3891,14 @@ s3.bucket_name: curve
 
 **类别：** [预检][precheck]、[客户端预检][others-precheck]
 
-**描述：** CurveFS 客户端配置文件中的 `s3.sk` 配置项是无效的
+**描述：** DingoFS 客户端配置文件中的 `s3.sk` 配置项是无效的
 
-**如何解决：** 如果你以 S3 作为 CurveFS 的数据存储后端，需要在客户端的配置文件中指定对应 S3 的相关配置，请确保 `s3.ak`、`s3.sk`、`s3.endpoint`、`s3.bucket_name` 这 4 个配置项有效且正确
+**如何解决：** 如果你以 S3 作为 DingoFS 的数据存储后端，需要在客户端的配置文件中指定对应 S3 的相关配置，请确保 `s3.ak`、`s3.sk`、`s3.endpoint`、`s3.bucket_name` 这 4 个配置项有效且正确
 
 client.yaml 示例：
 
 ```yaml
-kind: curvefs
+kind: dingofs
 s3.ak: 0123456789abcdefghijklmnopqrstuv
 s3.sk: abcdefghijklmnopqrstuv0123456789
 s3.endpoint: nos-eastchina1.126.net
@@ -3910,14 +3910,14 @@ s3.bucket_name: curve
 
 **类别：** [预检][precheck]、[客户端预检][others-precheck]
 
-**描述：** CurveFS 客户端配置文件中的 `s3.endpoint` 配置项是无效的
+**描述：** DingoFS 客户端配置文件中的 `s3.endpoint` 配置项是无效的
 
-**如何解决：** 如果你以 S3 作为 CurveFS 的数据存储后端，需要在客户端的配置文件中指定对应 S3 的相关配置，请确保 `s3.ak`、`s3.sk`、`s3.endpoint`、`s3.bucket_name` 这 4 个配置项有效且正确
+**如何解决：** 如果你以 S3 作为 DingoFS 的数据存储后端，需要在客户端的配置文件中指定对应 S3 的相关配置，请确保 `s3.ak`、`s3.sk`、`s3.endpoint`、`s3.bucket_name` 这 4 个配置项有效且正确
 
 client.yaml 示例：
 
 ```yaml
-kind: curvefs
+kind: dingofs
 s3.ak: 0123456789abcdefghijklmnopqrstuv
 s3.sk: abcdefghijklmnopqrstuv0123456789
 s3.endpoint: nos-eastchina1.126.net
@@ -3929,14 +3929,14 @@ s3.bucket_name: curve
 
 **类别：** [预检][precheck]、[客户端预检][others-precheck]
 
-**描述：** CurveFS 客户端配置文件中的 `s3.bucket_name` 配置项是无效的
+**描述：** DingoFS 客户端配置文件中的 `s3.bucket_name` 配置项是无效的
 
-**如何解决：** 如果你以 S3 作为 CurveFS 的数据存储后端，需要在客户端的配置文件中指定对应 S3 的相关配置，请确保 `s3.ak`、`s3.sk`、`s3.endpoint`、`s3.bucket_name` 这 4 个配置项有效且正确
+**如何解决：** 如果你以 S3 作为 DingoFS 的数据存储后端，需要在客户端的配置文件中指定对应 S3 的相关配置，请确保 `s3.ak`、`s3.sk`、`s3.endpoint`、`s3.bucket_name` 这 4 个配置项有效且正确
 
 client.yaml 示例：
 
 ```yaml
-kind: curvefs
+kind: dingofs
 s3.ak: 0123456789abcdefghijklmnopqrstuv
 s3.sk: abcdefghijklmnopqrstuv0123456789
 s3.endpoint: nos-eastchina1.126.net
@@ -3981,7 +3981,7 @@ $ sudo systemctl start docker
 
 **描述：** 命令执行超时
 
-**如何解决：** 用户可修改 [CurveAdm 配置文件][curveadm-configure]中的 `timeout` 配置项来增大命令执行的超时时间
+**如何解决：** 用户可修改 [DingoAdm 配置文件][dingoadm-configure]中的 `timeout` 配置项来增大命令执行的超时时间
 
 ## 600001
 
@@ -4011,7 +4011,7 @@ $ sudo systemctl start docker
 
 **描述：** 编译正则表达式失败
 
-**如何解决：** 这个错误属于代码逻辑错误，正常情况下不应该报告给用户，若用户收到该错误码，代表该版本 CurveAdm 代码逻辑存在问题，用户可通过以下 2 种方法反馈该问题：
+**如何解决：** 这个错误属于代码逻辑错误，正常情况下不应该报告给用户，若用户收到该错误码，代表该版本 DingoAdm 代码逻辑存在问题，用户可通过以下 2 种方法反馈该问题：
 
 * [提交 issue][issue]
 
@@ -4025,7 +4025,7 @@ $ sudo systemctl start docker
 
 **描述：** 构建命令模版失败
 
-**如何解决：** 这个错误属于代码逻辑错误，正常情况下不应该报告给用户，若用户收到该错误码，代表该版本 CurveAdm 代码逻辑存在问题，用户可通过以下 2 种方法反馈该问题：
+**如何解决：** 这个错误属于代码逻辑错误，正常情况下不应该报告给用户，若用户收到该错误码，代表该版本 DingoAdm 代码逻辑存在问题，用户可通过以下 2 种方法反馈该问题：
 
 * [提交 issue][issue]
 
@@ -4411,7 +4411,7 @@ $ sudo systemctl start docker
 
 **描述：** 在容器内启动 crontab 定时任务失败
 
-**如何解决：** 我们会在每个服务容器内启动一个 crontab 定时任务来定时上报集群信息，包括集群 UUID 以及集群使用量，来帮助 curve 团队更好地了解用户及改进服务，具体参见 [CurveBS/CurveFS 重要配置项][important-configure] 中的 `report_usage` 配置项。
+**如何解决：** 我们会在每个服务容器内启动一个 crontab 定时任务来定时上报集群信息，包括集群 UUID 以及集群使用量，来帮助 curve 团队更好地了解用户及改进服务，具体参见 [CurveBS/DingoFS 重要配置项][important-configure] 中的 `report_usage` 配置项。
 
 出现这类错误一般是对应的服务容器不正常或异常退出，导致在容器内执行命令失败导致的，用户可查看对应的服务容器的日志，排除服务异常的原因后，重新运行 `deploy、start、restart...` 等命令。
 
@@ -4421,73 +4421,73 @@ $ sudo systemctl start docker
 
 **描述：**  未知错误
 
-**如何解决：** 未知的错误类型。当你遇到这个错误码时，代表错误并没有被我们捕捉到，正处于逃逸状态，你可以通过以下几种方法来提交逃逸的错误现场，来帮助 CurveAdm 变得更好：
+**如何解决：** 未知的错误类型。当你遇到这个错误码时，代表错误并没有被我们捕捉到，正处于逃逸状态，你可以通过以下几种方法来提交逃逸的错误现场，来帮助 DingoAdm 变得更好：
 
 * [提交 issue][issue]
 
 * 添加 `opencurve_bot` 微信号，进入微信群
 
-[init]: https://github.com/opencurve/curveadm/wiki/errno#主类
-[database]: https://github.com/opencurve/curveadm/wiki/errno#主类
-[command-options]: https://github.com/opencurve/curveadm/wiki/errno#主类
-[configure]: https://github.com/opencurve/curveadm/wiki/errno#主类
-[common-logic]: https://github.com/opencurve/curveadm/wiki/errno#主类
-[execute-command]:  https://github.com/opencurve/curveadm/wiki/errno#主类
-[cluster-options]: https://github.com/opencurve/curveadm/wiki/errno#子类
-[client-common-options]:  https://github.com/opencurve/curveadm/wiki/errno#子类
-[curvebs-client-options]:  https://github.com/opencurve/curveadm/wiki/errno#子类
-[curvefs-client-options]:  https://github.com/opencurve/curveadm/wiki/errno#子类
-[playground-options]: https://github.com/opencurve/curveadm/wiki/errno#子类
-[configure-common]: https://github.com/opencurve/curveadm/wiki/errno#子类
-[curveadm-configure]: https://github.com/opencurve/curveadm/wiki/errno#子类
-[hosts-configure]: https://github.com/opencurve/curveadm/wiki/errno#子类
-[topology-configure]: https://github.com/opencurve/curveadm/wiki/errno#子类
-[format-configure]: https://github.com/opencurve/curveadm/wiki/errno#子类
-[client-configure]: https://github.com/opencurve/curveadm/wiki/errno#子类
-[hosts-logic]:  https://github.com/opencurve/curveadm/wiki/errno#子类
-[service-logic]: https://github.com/opencurve/curveadm/wiki/errno#子类
-[curvefs-client-logic]: https://github.com/opencurve/curveadm/wiki/errno#子类
-[curvebs-client-logic]: https://github.com/opencurve/curveadm/wiki/errno#子类
-[polarfs-logic]: https://github.com/opencurve/curveadm/wiki/errno#子类
-[playground-logic]: https://github.com/opencurve/curveadm/wiki/errno#子类
-[topology-precheck]: https://github.com/opencurve/curveadm/wiki/errno#子类
-[ssh-precheck]: https://github.com/opencurve/curveadm/wiki/errno#子类
-[permission-precheck]: https://github.com/opencurve/curveadm/wiki/errno#子类
-[kernel-precheck]: https://github.com/opencurve/curveadm/wiki/errno#子类
-[network-precheck]: https://github.com/opencurve/curveadm/wiki/errno#子类
-[date-precheck]: https://github.com/opencurve/curveadm/wiki/errno#子类
-[service-precheck]: https://github.com/opencurve/curveadm/wiki/errno#子类
-[command-common]: https://github.com/opencurve/curveadm/wiki/errno#子类
-[others-command]: https://github.com/opencurve/curveadm/wiki/errno#子类
-[docker-command]:  https://github.com/opencurve/curveadm/wiki/errno#子类
-[ssh-connection]:  https://github.com/opencurve/curveadm/wiki/errno#子类
-[shell-command]:  https://github.com/opencurve/curveadm/wiki/errno#子类
-[database-common-solution]: https://github.com/opencurve/curveadm/wiki/errno#数据库类错误码
-[insatall-directory]: https://github.com/opencurve/curveadm/wiki/overview#安装目录
-[precheck]: https://github.com/opencurve/curveadm/wiki/precheck
-[clean-cluster]: https://github.com/opencurve/curveadm/wiki/maintain-curve#清理集群
-[map]: https://github.com/opencurve/curveadm/wiki/curvebs-client-deployment#第-4-步映射-curvebs-卷
-[mount]: https://github.com/opencurve/curveadm/wiki/curvefs-client-deployment#第-4-步挂载-curvefs-文件系统
-[variable]: https://github.com/opencurve/curveadm/wiki/topology#变量
-[curveadm-configure-file]: https://github.com/opencurve/curveadm/wiki/install-curveadm#curveadm-配置文件
-[hosts]: https://github.com/opencurve/curveadm/wiki/hosts
-[topology]: https://github.com/opencurve/curveadm/wiki/topology
-[replicas]: https://github.com/opencurve/curveadm/wiki/topology#replicas
-[scale-curve]: https://github.com/opencurve/curveadm/wiki/scale-curve
-[migrate-curve]: https://github.com/opencurve/curveadm/wiki/migrate-curve
-[format-disk]: https://github.com/opencurve/curveadm/wiki/curvebs-cluster-deployment#第-4-步格式化磁盘
-[curvebs-client-configure]: https://github.com/opencurve/curveadm/wiki/curvebs-client-deployment#第-3-步准备客户端配置文件
-[curvefs-client-configure]: https://github.com/opencurve/curveadm/wiki/curvefs-client-deployment#第-3-步准备客户端配置文件
-[add-and-checkout]: https://github.com/opencurve/curveadm/wiki/curvebs-cluster-deployment#第-6-步添加集群并切换集群
-[umap]: https://github.com/opencurve/curveadm/wiki/curvebs-client-deployment#其他取消-curvebs-卷映射
-[umount]: https://github.com/opencurve/curveadm/wiki/curvefs-client-deployment#其他卸载文件系统
+[init]: https://github.com/opencurve/dingoadm/wiki/errno#主类
+[database]: https://github.com/opencurve/dingoadm/wiki/errno#主类
+[command-options]: https://github.com/opencurve/dingoadm/wiki/errno#主类
+[configure]: https://github.com/opencurve/dingoadm/wiki/errno#主类
+[common-logic]: https://github.com/opencurve/dingoadm/wiki/errno#主类
+[execute-command]:  https://github.com/opencurve/dingoadm/wiki/errno#主类
+[cluster-options]: https://github.com/opencurve/dingoadm/wiki/errno#子类
+[client-common-options]:  https://github.com/opencurve/dingoadm/wiki/errno#子类
+[curvebs-client-options]:  https://github.com/opencurve/dingoadm/wiki/errno#子类
+[dingofs-client-options]:  https://github.com/opencurve/dingoadm/wiki/errno#子类
+[playground-options]: https://github.com/opencurve/dingoadm/wiki/errno#子类
+[configure-common]: https://github.com/opencurve/dingoadm/wiki/errno#子类
+[dingoadm-configure]: https://github.com/opencurve/dingoadm/wiki/errno#子类
+[hosts-configure]: https://github.com/opencurve/dingoadm/wiki/errno#子类
+[topology-configure]: https://github.com/opencurve/dingoadm/wiki/errno#子类
+[format-configure]: https://github.com/opencurve/dingoadm/wiki/errno#子类
+[client-configure]: https://github.com/opencurve/dingoadm/wiki/errno#子类
+[hosts-logic]:  https://github.com/opencurve/dingoadm/wiki/errno#子类
+[service-logic]: https://github.com/opencurve/dingoadm/wiki/errno#子类
+[dingofs-client-logic]: https://github.com/opencurve/dingoadm/wiki/errno#子类
+[curvebs-client-logic]: https://github.com/opencurve/dingoadm/wiki/errno#子类
+[polarfs-logic]: https://github.com/opencurve/dingoadm/wiki/errno#子类
+[playground-logic]: https://github.com/opencurve/dingoadm/wiki/errno#子类
+[topology-precheck]: https://github.com/opencurve/dingoadm/wiki/errno#子类
+[ssh-precheck]: https://github.com/opencurve/dingoadm/wiki/errno#子类
+[permission-precheck]: https://github.com/opencurve/dingoadm/wiki/errno#子类
+[kernel-precheck]: https://github.com/opencurve/dingoadm/wiki/errno#子类
+[network-precheck]: https://github.com/opencurve/dingoadm/wiki/errno#子类
+[date-precheck]: https://github.com/opencurve/dingoadm/wiki/errno#子类
+[service-precheck]: https://github.com/opencurve/dingoadm/wiki/errno#子类
+[command-common]: https://github.com/opencurve/dingoadm/wiki/errno#子类
+[others-command]: https://github.com/opencurve/dingoadm/wiki/errno#子类
+[docker-command]:  https://github.com/opencurve/dingoadm/wiki/errno#子类
+[ssh-connection]:  https://github.com/opencurve/dingoadm/wiki/errno#子类
+[shell-command]:  https://github.com/opencurve/dingoadm/wiki/errno#子类
+[database-common-solution]: https://github.com/opencurve/dingoadm/wiki/errno#数据库类错误码
+[insatall-directory]: https://github.com/opencurve/dingoadm/wiki/overview#安装目录
+[precheck]: https://github.com/opencurve/dingoadm/wiki/precheck
+[clean-cluster]: https://github.com/opencurve/dingoadm/wiki/maintain-curve#清理集群
+[map]: https://github.com/opencurve/dingoadm/wiki/curvebs-client-deployment#第-4-步映射-curvebs-卷
+[mount]: https://github.com/opencurve/dingoadm/wiki/dingofs-client-deployment#第-4-步挂载-dingofs-文件系统
+[variable]: https://github.com/opencurve/dingoadm/wiki/topology#变量
+[dingoadm-configure-file]: https://github.com/opencurve/dingoadm/wiki/install-dingoadm#dingoadm-配置文件
+[hosts]: https://github.com/opencurve/dingoadm/wiki/hosts
+[topology]: https://github.com/opencurve/dingoadm/wiki/topology
+[replicas]: https://github.com/opencurve/dingoadm/wiki/topology#replicas
+[scale-curve]: https://github.com/opencurve/dingoadm/wiki/scale-curve
+[migrate-curve]: https://github.com/opencurve/dingoadm/wiki/migrate-curve
+[format-disk]: https://github.com/opencurve/dingoadm/wiki/curvebs-cluster-deployment#第-4-步格式化磁盘
+[curvebs-client-configure]: https://github.com/opencurve/dingoadm/wiki/curvebs-client-deployment#第-3-步准备客户端配置文件
+[dingofs-client-configure]: https://github.com/opencurve/dingoadm/wiki/dingofs-client-deployment#第-3-步准备客户端配置文件
+[add-and-checkout]: https://github.com/opencurve/dingoadm/wiki/curvebs-cluster-deployment#第-6-步添加集群并切换集群
+[umap]: https://github.com/opencurve/dingoadm/wiki/curvebs-client-deployment#其他取消-curvebs-卷映射
+[umount]: https://github.com/opencurve/dingoadm/wiki/dingofs-client-deployment#其他卸载文件系统
 [chunkfilepool]: https://github.com/opencurve/curve/blob/master/docs/cn/chunkserver_design.md#224-chunkfilepool
-[config-template]: https://github.com/opencurve/curveadm/tree/master/configs
-[execute-command-common-solution]: https://github.com/opencurve/curveadm/wiki/errno#命令执行类错误码
+[config-template]: https://github.com/opencurve/dingoadm/tree/master/configs
+[execute-command-common-solution]: https://github.com/opencurve/dingoadm/wiki/errno#命令执行类错误码
 [start-docker-daemon]: https://yeasy.gitbook.io/docker_practice/install/ubuntu#qi-dong-docker
-[issue]: https://github.com/opencurve/curveadm/issues
-[topology]: https://github.com/opencurve/curveadm/wiki/topology
-[install-requirements]: https://github.com/opencurve/curveadm/wiki/install-curveadm#安装依赖
-[important-configure]: https://github.com/opencurve/curveadm/wiki/topology#curvebs-重要配置项
-[curvebs-important-configure]: https://github.com/opencurve/curveadm/wiki/topology#curvebs-重要配置项
-[curvefs-important-configure]: https://github.com/opencurve/curveadm/wiki/topology#curvefs-重要配置项
+[issue]: https://github.com/opencurve/dingoadm/issues
+[topology]: https://github.com/opencurve/dingoadm/wiki/topology
+[install-requirements]: https://github.com/opencurve/dingoadm/wiki/install-dingoadm#安装依赖
+[important-configure]: https://github.com/opencurve/dingoadm/wiki/topology#curvebs-重要配置项
+[curvebs-important-configure]: https://github.com/opencurve/dingoadm/wiki/topology#curvebs-重要配置项
+[dingofs-important-configure]: https://github.com/opencurve/dingoadm/wiki/topology#dingofs-重要配置项
