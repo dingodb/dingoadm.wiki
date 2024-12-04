@@ -75,10 +75,10 @@ DingoAdm是Dingofs部署工具，有外网的机器可以一键安装，具体�
 - 拷贝执行程序并设置环境变量
 
 ```bash
-$ mv curveadm ~/.curveadm
+$ mv dingoadm ~/.dingoadm
 
 # 可考虑更新到~/.bash_profile进行持久化
-$ export PATH=~/.curveadm/bin:$PATH
+$ export PATH=~/.dingoadm/bin:$PATH
 ```
 
 
@@ -86,7 +86,7 @@ $ export PATH=~/.curveadm/bin:$PATH
 
 配置DingoFS集群要使用的服务器列表，提交列表给DingoAdm管理。主机配置过程比较简单，在`hosts.yaml`中添加实际主机名和ip，然后提交就可以了。
 
-具体配置参考文档：[主机管理](https://github.com/opencurve/curveadm/wiki/hosts#%E4%B8%BB%E6%9C%BA%E9%85%8D%E7%BD%AE)
+具体配置参考文档：[主机管理](https://github.com/dingodb/dingoadm/wiki/hosts#%E4%B8%BB%E6%9C%BA%E9%85%8D%E7%BD%AE)
 
 ## DingoFS服务端部署
 
@@ -106,4 +106,4 @@ global:
   container_image: 127.0.0.1:5000/dingofs:v2.4_local ## 修改为本地镜像
 ```
 
-其他的配置项请参考文档 [部署DingoFS客户端](https://github.com/opencurve/curveadm/wiki/dingofs-client-deployment)
+其他的配置项请参考文档 [部署DingoFS客户端](https://github.com/dingodb/dingoadm/wiki/dingofs-client-deployment)

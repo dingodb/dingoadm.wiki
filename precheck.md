@@ -43,4 +43,4 @@ $ dingoadm precheck --skip <item>
 > 并最终通过所有预检。我们非常不建议在出现预检失败时，选择跳过该检查项，
 > 因为这会给之后的实际部署留下隐患，导致部署失败。我们确保预检的每一项都是部署所必须的，请在部署前确保通过所有预检项。
 
-[errno]: https://github.com/opencurve/curveadm/wiki/errno
+[errno]: https://github.com/dingodb/dingoadm/wiki/errno

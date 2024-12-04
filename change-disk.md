@@ -34,11 +34,11 @@ disk:
 > 此步骤只针对扩容 CurveBS 集群，若扩容的是 CurveFS 集群，请直接跳过此步骤。
 
 ```shell
-$ curveadm format -f format.yaml
+$ dingoadm format -f format.yaml
 ```
 
 第 3 步：拉起服务
 ---
 ```shell
-$ curveadm start --id serviceId
+$ dingoadm start --id serviceId
 ```

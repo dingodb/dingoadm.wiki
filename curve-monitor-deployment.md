@@ -60,45 +60,45 @@ grafana:
 - 管理监控的具体命令可使用如下命令查看
 
 ```shell
-curveadm monitor -h
-curveadm monitor deploy -h
+dingoadm monitor -h
+dingoadm monitor deploy -h
 ```
 
 - 部署监控
 
 ```shell
-curveadm monitor deploy -c monitor.yaml
+dingoadm monitor deploy -c monitor.yaml
 ```
 
 - 查看监控状态
 
 ```shell
-curveadm monitor status
+dingoadm monitor status
 ```
 
 - 停止监控服务
 
 ```shell
-curveadm monitor stop
+dingoadm monitor stop
 ```
 
 - 启动监控服务
 
 ```shell
-curveadm monitor start
+dingoadm monitor start
 ```
 
 - 清理监控服务
 
 ```shell
-curveadm monitor clean
+dingoadm monitor clean
 ```
 
 **注意**：
 在集群topo成员发生变化后，例如发生了扩容，节点迁移后，需要执行如下命令来更新监控对象：
 
 ```shell
-curveadm monitor reload
+dingoadm monitor reload
 ```
 
 第 4 步：查看监控面板

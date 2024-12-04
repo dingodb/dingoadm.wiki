@@ -9,16 +9,16 @@ step2: 升级镜像文件，将旧镜像文件里mds部分替换为新镜像里�
 ```
 kind: curvebs
 global:
-  container_image: opencurvedocker/curvebs:poolset # 修改镜像
+  container_image: dingodatabase/curvebs:poolset # 修改镜像
 ```
 
 2.升级指定服务（mds)
 
 ```
-curveadm upgrade --role mds
+dingoadm upgrade --role mds
 ```
 
-（升级镜像教程：https://github.com/opencurve/curveadm/wiki/upgrade-curve）
+（升级镜像教程：https://github.com/dingodb/dingoadm/wiki/upgrade-curve）
 
 
 

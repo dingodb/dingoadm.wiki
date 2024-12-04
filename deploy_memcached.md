@@ -3,7 +3,7 @@
 - [CurveFS 使用 memcached](#dingofs-使用-memcached)
   - [使用 Curveadm playbook 部署 memcached 集群](#使用-dingoadm-playbook-部署-memcached-集群)
     - [第 1 步：环境准备](#第-1-步环境准备)
-    - [第 2 步：在中控机上安装 CurveAdm](#第-2-步在中控机上安装-dingoadm)
+    - [第 2 步：在中控机上安装 DingoAdm](#第-2-步在中控机上安装-dingoadm)
     - [第 3 步：导入主机列表](#第-3-步导入主机列表)
       - [1. 准备主机列表](#1-准备主机列表)
         - [global](#global)
@@ -31,9 +31,9 @@
 * [软硬件环境需求](install-dingoadm#软硬件环境需求)
 * [安装依赖](install-dingoadm#安装依赖)
 
-### 第 2 步：在中控机上安装 CurveAdm
+### 第 2 步：在中控机上安装 DingoAdm
 
-* [安装 CurveAdm](install-dingoadm#安装-dingoadm)
+* [安装 DingoAdm](install-dingoadm#安装-dingoadm)
 
 ### 第 3 步：导入主机列表
 

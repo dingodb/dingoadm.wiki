@@ -22,4 +22,4 @@ DingoAdm 的整体实现逻辑较简单清晰，并具有较好的模块抽象�
 
 * [快速上手 DingoAdm 开发](develop)
 
-[issue]: https://github.com/opencurve/curveadm/issues
+[issue]: https://github.com/opencurve/dingoadm/issues

@@ -38,7 +38,7 @@ $ dingoadm config commit topology.yaml
 $ dingoadm upgrade
 ```
 
-CurveAdm 默认升级集群中的所有服务，如需升级指定服务，可通过添加以下 3 个选项来实现：
+DingoAdm 默认升级集群中的所有服务，如需升级指定服务，可通过添加以下 3 个选项来实现：
 
 * `--id`: 升级指定 `id` 的服务
 * `--host`: 升级指定主机的所有服务

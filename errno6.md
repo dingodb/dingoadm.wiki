@@ -4,7 +4,7 @@
 
 **描述：** 命令执行超时
 
-**如何解决：** 用户可修改 [CurveAdm 配置文件][curveadm-configure]中的 `timeout` 配置项来增大命令执行的超时时间
+**如何解决：** 用户可修改 [DingoAdm 配置文件][dingoadm-configure]中的 `timeout` 配置项来增大命令执行的超时时间
 
 ## 600001
 
@@ -34,7 +34,7 @@
 
 **描述：** 编译正则表达式失败
 
-**如何解决：** 这个错误属于代码逻辑错误，正常情况下不应该报告给用户，若用户收到该错误码，代表该版本 CurveAdm 代码逻辑存在问题，用户可通过以下 2 种方法反馈该问题：
+**如何解决：** 这个错误属于代码逻辑错误，正常情况下不应该报告给用户，若用户收到该错误码，代表该版本 DingoAdm 代码逻辑存在问题，用户可通过以下 2 种方法反馈该问题：
 
 * [提交 issue][issue]
 
@@ -48,7 +48,7 @@
 
 **描述：** 构建命令模版失败
 
-**如何解决：** 这个错误属于代码逻辑错误，正常情况下不应该报告给用户，若用户收到该错误码，代表该版本 CurveAdm 代码逻辑存在问题，用户可通过以下 2 种方法反馈该问题：
+**如何解决：** 这个错误属于代码逻辑错误，正常情况下不应该报告给用户，若用户收到该错误码，代表该版本 DingoAdm 代码逻辑存在问题，用户可通过以下 2 种方法反馈该问题：
 
 * [提交 issue][issue]
 
@@ -438,67 +438,67 @@
 
 出现这类错误一般是对应的服务容器不正常或异常退出，导致在容器内执行命令失败导致的，用户可查看对应的服务容器的日志，排除服务异常的原因后，重新运行 `deploy、start、restart...` 等命令。
 
-[init]: https://github.com/opencurve/curveadm/wiki/errno#主类
-[database]: https://github.com/opencurve/curveadm/wiki/errno#主类
-[command-options]: https://github.com/opencurve/curveadm/wiki/errno#主类
-[configure]: https://github.com/opencurve/curveadm/wiki/errno#主类
-[common-logic]: https://github.com/opencurve/curveadm/wiki/errno#主类
-[execute-command]:  https://github.com/opencurve/curveadm/wiki/errno#主类
-[cluster-options]: https://github.com/opencurve/curveadm/wiki/errno#子类
-[client-common-options]:  https://github.com/opencurve/curveadm/wiki/errno#子类
-[curvebs-client-options]:  https://github.com/opencurve/curveadm/wiki/errno#子类
-[curvefs-client-options]:  https://github.com/opencurve/curveadm/wiki/errno#子类
-[playground-options]: https://github.com/opencurve/curveadm/wiki/errno#子类
-[configure-common]: https://github.com/opencurve/curveadm/wiki/errno#子类
-[curveadm-configure]: https://github.com/opencurve/curveadm/wiki/errno#子类
-[hosts-configure]: https://github.com/opencurve/curveadm/wiki/errno#子类
-[topology-configure]: https://github.com/opencurve/curveadm/wiki/errno#子类
-[format-configure]: https://github.com/opencurve/curveadm/wiki/errno#子类
-[client-configure]: https://github.com/opencurve/curveadm/wiki/errno#子类
-[hosts-logic]:  https://github.com/opencurve/curveadm/wiki/errno#子类
-[service-logic]: https://github.com/opencurve/curveadm/wiki/errno#子类
-[curvefs-client-logic]: https://github.com/opencurve/curveadm/wiki/errno#子类
-[curvebs-client-logic]: https://github.com/opencurve/curveadm/wiki/errno#子类
-[polarfs-logic]: https://github.com/opencurve/curveadm/wiki/errno#子类
-[playground-logic]: https://github.com/opencurve/curveadm/wiki/errno#子类
-[topology-precheck]: https://github.com/opencurve/curveadm/wiki/errno#子类
-[ssh-precheck]: https://github.com/opencurve/curveadm/wiki/errno#子类
-[permission-precheck]: https://github.com/opencurve/curveadm/wiki/errno#子类
-[kernel-precheck]: https://github.com/opencurve/curveadm/wiki/errno#子类
-[network-precheck]: https://github.com/opencurve/curveadm/wiki/errno#子类
-[date-precheck]: https://github.com/opencurve/curveadm/wiki/errno#子类
-[service-precheck]: https://github.com/opencurve/curveadm/wiki/errno#子类
-[command-common]: https://github.com/opencurve/curveadm/wiki/errno#子类
-[others-command]: https://github.com/opencurve/curveadm/wiki/errno#子类
-[docker-command]:  https://github.com/opencurve/curveadm/wiki/errno#子类
-[ssh-connection]:  https://github.com/opencurve/curveadm/wiki/errno#子类
-[shell-command]:  https://github.com/opencurve/curveadm/wiki/errno#子类
-[database-common-solution]: https://github.com/opencurve/curveadm/wiki/errno#数据库类错误码
-[insatall-directory]: https://github.com/opencurve/curveadm/wiki/overview#安装目录
-[precheck]: https://github.com/opencurve/curveadm/wiki/precheck
-[clean-cluster]: https://github.com/opencurve/curveadm/wiki/maintain-curve#清理集群
-[map]: https://github.com/opencurve/curveadm/wiki/curvebs-client-deployment#第-4-步映射-curvebs-卷
-[mount]: https://github.com/opencurve/curveadm/wiki/curvefs-client-deployment#第-4-步挂载-curvefs-文件系统
-[variable]: https://github.com/opencurve/curveadm/wiki/topology#变量
-[curveadm-configure-file]: https://github.com/opencurve/curveadm/wiki/install-curveadm#curveadm-配置文件
-[hosts]: https://github.com/opencurve/curveadm/wiki/hosts
-[topology]: https://github.com/opencurve/curveadm/wiki/topology
-[replicas]: https://github.com/opencurve/curveadm/wiki/topology#replicas
-[scale-curve]: https://github.com/opencurve/curveadm/wiki/scale-curve
-[migrate-curve]: https://github.com/opencurve/curveadm/wiki/migrate-curve
-[format-disk]: https://github.com/opencurve/curveadm/wiki/curvebs-cluster-deployment#第-4-步格式化磁盘
-[curvebs-client-configure]: https://github.com/opencurve/curveadm/wiki/curvebs-client-deployment#第-3-步准备客户端配置文件
-[curvefs-client-configure]: https://github.com/opencurve/curveadm/wiki/curvefs-client-deployment#第-3-步准备客户端配置文件
-[add-and-checkout]: https://github.com/opencurve/curveadm/wiki/curvebs-cluster-deployment#第-6-步添加集群并切换集群
-[umap]: https://github.com/opencurve/curveadm/wiki/curvebs-client-deployment#其他取消-curvebs-卷映射
-[umount]: https://github.com/opencurve/curveadm/wiki/curvefs-client-deployment#其他卸载文件系统
+[init]: https://github.com/dingodb/dingoadm/wiki/errno#主类
+[database]: https://github.com/dingodb/dingoadm/wiki/errno#主类
+[command-options]: https://github.com/dingodb/dingoadm/wiki/errno#主类
+[configure]: https://github.com/dingodb/dingoadm/wiki/errno#主类
+[common-logic]: https://github.com/dingodb/dingoadm/wiki/errno#主类
+[execute-command]:  https://github.com/dingodb/dingoadm/wiki/errno#主类
+[cluster-options]: https://github.com/dingodb/dingoadm/wiki/errno#子类
+[client-common-options]:  https://github.com/dingodb/dingoadm/wiki/errno#子类
+[curvebs-client-options]:  https://github.com/dingodb/dingoadm/wiki/errno#子类
+[curvefs-client-options]:  https://github.com/dingodb/dingoadm/wiki/errno#子类
+[playground-options]: https://github.com/dingodb/dingoadm/wiki/errno#子类
+[configure-common]: https://github.com/dingodb/dingoadm/wiki/errno#子类
+[dingoadm-configure]: https://github.com/dingodb/dingoadm/wiki/errno#子类
+[hosts-configure]: https://github.com/dingodb/dingoadm/wiki/errno#子类
+[topology-configure]: https://github.com/dingodb/dingoadm/wiki/errno#子类
+[format-configure]: https://github.com/dingodb/dingoadm/wiki/errno#子类
+[client-configure]: https://github.com/dingodb/dingoadm/wiki/errno#子类
+[hosts-logic]:  https://github.com/dingodb/dingoadm/wiki/errno#子类
+[service-logic]: https://github.com/dingodb/dingoadm/wiki/errno#子类
+[curvefs-client-logic]: https://github.com/dingodb/dingoadm/wiki/errno#子类
+[curvebs-client-logic]: https://github.com/dingodb/dingoadm/wiki/errno#子类
+[polarfs-logic]: https://github.com/dingodb/dingoadm/wiki/errno#子类
+[playground-logic]: https://github.com/dingodb/dingoadm/wiki/errno#子类
+[topology-precheck]: https://github.com/dingodb/dingoadm/wiki/errno#子类
+[ssh-precheck]: https://github.com/dingodb/dingoadm/wiki/errno#子类
+[permission-precheck]: https://github.com/dingodb/dingoadm/wiki/errno#子类
+[kernel-precheck]: https://github.com/dingodb/dingoadm/wiki/errno#子类
+[network-precheck]: https://github.com/dingodb/dingoadm/wiki/errno#子类
+[date-precheck]: https://github.com/dingodb/dingoadm/wiki/errno#子类
+[service-precheck]: https://github.com/dingodb/dingoadm/wiki/errno#子类
+[command-common]: https://github.com/dingodb/dingoadm/wiki/errno#子类
+[others-command]: https://github.com/dingodb/dingoadm/wiki/errno#子类
+[docker-command]:  https://github.com/dingodb/dingoadm/wiki/errno#子类
+[ssh-connection]:  https://github.com/dingodb/dingoadm/wiki/errno#子类
+[shell-command]:  https://github.com/dingodb/dingoadm/wiki/errno#子类
+[database-common-solution]: https://github.com/dingodb/dingoadm/wiki/errno#数据库类错误码
+[insatall-directory]: https://github.com/dingodb/dingoadm/wiki/overview#安装目录
+[precheck]: https://github.com/dingodb/dingoadm/wiki/precheck
+[clean-cluster]: https://github.com/dingodb/dingoadm/wiki/maintain-curve#清理集群
+[map]: https://github.com/dingodb/dingoadm/wiki/curvebs-client-deployment#第-4-步映射-curvebs-卷
+[mount]: https://github.com/dingodb/dingoadm/wiki/curvefs-client-deployment#第-4-步挂载-curvefs-文件系统
+[variable]: https://github.com/dingodb/dingoadm/wiki/topology#变量
+[dingoadm-configure-file]: https://github.com/dingodb/dingoadm/wiki/install-dingoadm#dingoadm-配置文件
+[hosts]: https://github.com/dingodb/dingoadm/wiki/hosts
+[topology]: https://github.com/dingodb/dingoadm/wiki/topology
+[replicas]: https://github.com/dingodb/dingoadm/wiki/topology#replicas
+[scale-curve]: https://github.com/dingodb/dingoadm/wiki/scale-curve
+[migrate-curve]: https://github.com/dingodb/dingoadm/wiki/migrate-curve
+[format-disk]: https://github.com/dingodb/dingoadm/wiki/curvebs-cluster-deployment#第-4-步格式化磁盘
+[curvebs-client-configure]: https://github.com/dingodb/dingoadm/wiki/curvebs-client-deployment#第-3-步准备客户端配置文件
+[curvefs-client-configure]: https://github.com/dingodb/dingoadm/wiki/curvefs-client-deployment#第-3-步准备客户端配置文件
+[add-and-checkout]: https://github.com/dingodb/dingoadm/wiki/curvebs-cluster-deployment#第-6-步添加集群并切换集群
+[umap]: https://github.com/dingodb/dingoadm/wiki/curvebs-client-deployment#其他取消-curvebs-卷映射
+[umount]: https://github.com/dingodb/dingoadm/wiki/curvefs-client-deployment#其他卸载文件系统
 [chunkfilepool]: https://github.com/opencurve/curve/blob/master/docs/cn/chunkserver_design.md#224-chunkfilepool
-[config-template]: https://github.com/opencurve/curveadm/tree/master/configs
-[execute-command-common-solution]: https://github.com/opencurve/curveadm/wiki/errno#命令执行类错误码
+[config-template]: https://github.com/opencurve/dingoadm/tree/master/configs
+[execute-command-common-solution]: https://github.com/dingodb/dingoadm/wiki/errno#命令执行类错误码
 [start-docker-daemon]: https://yeasy.gitbook.io/docker_practice/install/ubuntu#qi-dong-docker
-[issue]: https://github.com/opencurve/curveadm/issues
-[topology]: https://github.com/opencurve/curveadm/wiki/topology
-[install-requirements]: https://github.com/opencurve/curveadm/wiki/install-curveadm#安装依赖
-[important-configure]: https://github.com/opencurve/curveadm/wiki/topology#curvebs-重要配置项
-[curvebs-important-configure]: https://github.com/opencurve/curveadm/wiki/topology#curvebs-重要配置项
-[curvefs-important-configure]: https://github.com/opencurve/curveadm/wiki/topology#curvefs-重要配置项
+[issue]: https://github.com/opencurve/dingoadm/issues
+[topology]: https://github.com/dingodb/dingoadm/wiki/topology
+[install-requirements]: https://github.com/dingodb/dingoadm/wiki/install-dingoadm#安装依赖
+[important-configure]: https://github.com/dingodb/dingoadm/wiki/topology#curvebs-重要配置项
+[curvebs-important-configure]: https://github.com/dingodb/dingoadm/wiki/topology#curvebs-重要配置项
+[curvefs-important-configure]: https://github.com/dingodb/dingoadm/wiki/topology#curvefs-重要配置项

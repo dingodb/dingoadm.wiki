@@ -353,17 +353,6 @@ metaserver_services:
 * [mds.conf][dingofs-mds-conf]
 * [metaserver.conf][dingofs-metaserver-conf]
 
-> :bulb: **提醒：**
->
-> CurveAdm 默认会收集集群使用量来帮助 Curve 团队更好地了解用户是如何使用它的，
-> 它会通过匿名的方式上报集群 UUID、集群类型以及集群使用量，完整的代码保存在[这里][report-script]。
->
-> 你也可以通过编辑拓扑文件来关闭它：
-> ```yaml
-> global:
->   report_usage: false
-> ```
-
 [hosts]: https://github.com/dingodb/dingoadm/wiki/hosts
 [dingofs-stand-alone-topology]: https://github.com/dingodb/dingoadm/blob/master/configs/fs/stand-alone/topology.yaml
 [dingofs-cluster-topology]: https://github.com/dingodb/dingoadm/blob/master/configs/fs/cluster/topology.yaml

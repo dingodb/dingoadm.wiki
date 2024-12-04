@@ -1,7 +1,7 @@
-CurveAdm HTTP Service
+DingoAdm HTTP Service
 ===
 
-- [CurveAdm HTTP Service](#curveadm-http-service)
+- [DingoAdm HTTP Service](#dingoadm-http-service)
   - [内容介绍](#内容介绍)
   - [如何使用](#如何使用)
   - [支持接口](#支持接口)
@@ -9,16 +9,16 @@ CurveAdm HTTP Service
 内容介绍
 ---
 
-目前 CurveAdm 支持CLI(Command-Line Interface)方式进行 Curve 集群的部署管理，现新增 HTTP 接口，使得 CurveAdm 可以接收和处理来自其他服务的请求。目前在 Curve 控制台中管理集群就依赖该功能。支持该功能后，curveadm目录结构变化如下，增加了.curveadm/http目录下的内容。
+目前 DingoAdm 支持CLI(Command-Line Interface)方式进行 Curve 集群的部署管理，现新增 HTTP 接口，使得 DingoAdm 可以接收和处理来自其他服务的请求。目前在 Curve 控制台中管理集群就依赖该功能。支持该功能后，curveadm目录结构变化如下，增加了.dingoadm/http目录下的内容。
 
 ```shell
 .
 ├── bin
-│   └── curveadm
+│   └── dingoadm
 ├── CHANGELOG
-├── curveadm.cfg
+├── dingoadm.cfg
 ├── data
-│   └── curveadm.db
+│   └── dingoadm.db
 ├── http
 │   ├── conf
 │   │   └── pigeon.yaml
@@ -39,18 +39,18 @@ CurveAdm HTTP Service
 目前release版本并不支持该功能，可升级到dev版本进行体验（升级前可先备份下当前curveadm）:
 
 ```shell
-CURVEADM_VERSION=curve-dashboard curveadm -u
+CURVEADM_VERSION=curve-dashboard dingoadm -u
 ```
 
 补充http服务配置：
 
 ```shell
-vim ~/.curveadm/http/conf/pigeon.yaml
+vim ~/.dingoadm/http/conf/pigeon.yaml
 ```
 
 ```yaml
 servers:
-  - name: curveadm
+  - name: dingoadm
     log_level: info
     listen: :11000
 ```
@@ -58,19 +58,19 @@ servers:
 具体使用命令可以通过下面的命令查看：
 
 ```shell
-curveadm http -h
+dingoadm http -h
 ```
 
-启动curveadm http service, 默认启动在本机11000端口，可在 `.curveadm/http/conf/pigeon.yaml`中进行修改
+启动curveadm http service, 默认启动在本机11000端口，可在 `.dingoadm/http/conf/pigeon.yaml`中进行修改
 
 ```shell
-curveadm http start
+dingoadm http start
 ```
 
 停止curveadm http service
 
 ```shell
-curveadm http stop
+dingoadm http stop
 ```
 
 支持接口

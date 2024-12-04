@@ -20,7 +20,7 @@ DingoAdm 项目组织结构参照的是 [golang-standards/project-layout][projec
 
 ```shell
 ├── cli       # 命令行实现
-│   ├── cli          # curveadm 对象，该对象贯穿整个命令执行
+│   ├── cli          # dingoadm 对象，该对象贯穿整个命令执行
 │   ├── command      # 各类命令的实现，如 deploy、start、stop 等
 │   └── dingoadm.go  # 命令执行入口
 ├── cmd       # 项目主干
