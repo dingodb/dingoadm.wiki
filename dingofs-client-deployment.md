@@ -132,10 +132,10 @@ quota.inodes: 1000
 > $ dingoadm status
 > Get Service Status: [OK]
 >
-> cluster name    : my-cluster
-> cluster kind    : dingofs
-> cluster mds addr: 10.0.1.1:6700,10.0.1.2:6700,10.0.1.3:6700
-> cluster mds leader: 10.0.1.1:6700 / 505da008b59c
+> cluster name     : my-cluster
+> cluster kind     : dingofs
+> mds     addr     : 10.0.1.1:6900,10.0.1.2:6900,10.0.1.3:6900
+> coordinator addr : 10.0.1.1:6500,10.0.1.2:6500,10.0.1.3:6500
 > ...
 
 > 📢 **注意：**

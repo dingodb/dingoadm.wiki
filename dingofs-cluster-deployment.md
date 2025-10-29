@@ -75,7 +75,7 @@ $ dingoadm hosts commit hosts.yaml
 
   通用的多机部署的基础模板，可用于生产环境或测试
 
-关于拓扑文件中的各项配置项，请参考 [DingoFS 集群拓扑][curvefs-topology]。
+关于拓扑文件中的各项配置项，请参考 [DingoFS 集群拓扑][dingofs-topology]。
 
 ```shell
 $ vim topology.yaml
@@ -84,20 +84,31 @@ $ vim topology.yaml
 ```yaml
 kind: dingofs
 global:
-  container_image: dingodatabase/dingofs:latest
-  log_dir: ${home}/curvefs/logs/${service_role}
-  data_dir: ${home}/curvefs/data/${service_role}
+  log_dir: ${home}/dingofs/logs/${service_role}
+  data_dir: ${home}/dingofs/data/${service_role}
+  raft_dir: ${home}/dingofs/raft/${service_role}
+  default_replica_num: 3
   variable:
     home: /tmp
     machine1: server-host1
     machine2: server-host2
     machine3: server-host3
 
-etcd_services:
+coordinator_services:
   config:
-    listen.ip: ${service_host}
-    listen.port: 2380
-    listen.client_port: 2379
+    container_image: dingodatabase/dingo-store:latest
+    server.port: 6500
+    raft.port: 7500
+  deploy:
+    - host: ${machine1}
+    - host: ${machine2}
+    - host: ${machine3}
+
+store_services:
+  config:
+    container_image: dingodatabase/dingo-store:latest
+    server.port: 6600
+    raft.port: 7600
   deploy:
     - host: ${machine1}
     - host: ${machine2}
@@ -105,26 +116,20 @@ etcd_services:
 
 mds_services:
   config:
-    listen.ip: ${service_host}
-    listen.port: 6700
-    listen.dummy_port: 7700
+    container_image: dingodatabase/dingofs:latest
+    server.port: 6900
   deploy:
     - host: ${machine1}
-    - host: ${machine2}
+    - host: ${machine2} 
     - host: ${machine3}
 
-metaserver_services:
+executor_services:
   config:
-    listen.ip: ${service_host}
-    listen.port: 6800
-    listen.external_port: 7800
-    metaserver.loglevel: 0
+    container_image: dingodatabase/dingo:latest
+    port: 8765
+    mysqlPort: 3307
   deploy:
     - host: ${machine1}
-    - host: ${machine2}
-    - host: ${machine3}
-      config:
-        metaserver.loglevel: 3
 ```
 
 第 5 步：添加集群并切换集群
@@ -167,22 +172,23 @@ DingoAdm 默认会显示服务 ID、服务角色、主机地址、已部署的�
 ```shell
 Get Service Status: [OK]
 
-cluster name      : my-cluster
-cluster kind      : curvefs
-cluster mds addr  : 10.0.1.1:6700,10.0.1.2:6700,10.0.1.3:6700
-cluster mds leader: 10.0.1.1:6700 / 505da008b59c
+cluster name     : my-cluster
+cluster kind     : dingofs
+mds     addr     : 10.0.1.1:6900,10.0.1.2:6900,10.0.1.3:6900
+coordinator addr : 10.0.1.1:6500,10.0.1.2:6500,10.0.1.3:6500
 
-Id            Role        Host          Replicas  Container Id  Status
---            ----        ----          -------   ------------  ------
-c9570c0d0252  etcd        server-host1  1/1       ced84717bf4b  Up 45 hours
-493b7831907c  etcd        server-host2  1/1       907f8b84f527  Up 45 hours
-8438cc5ecb52  etcd        server-host3  1/1       44eca4798424  Up 45 hours
-505da008b59c  mds         server-host1  1/1       37c05bbb39af  Up 45 hours
-e7bfb934182b  mds         server-host2  1/1       044b56281928  Up 45 hours
-1b322781339c  mds         server-host3  1/1       b00481b9872d  Up 45 hours
-2912bbdbcb48  metaserver  server-host1  1/1       8b7a14b872ff  Up 45 hours
-b862ef6720ed  metaserver  server-host2  1/1       8e2a4b9e16b4  Up 45 hours
-ed4533e903d9  metaserver  server-host3  1/1       a35c30e3143d  Up 45 hours
+Id            Role         Host          Instances  Container Id  Status          
+--            ----         ----          ---------  ------------  ------          
+a494b41bde22  coordinator  server-host1  1/1        7f940eb5acb4  Up About an hour
+f9376ae0e5fe  coordinator  server-host2  1/1        05bb973a717a  Up About an hour
+04cb36f05829  coordinator  server-host3  1/1        347d60486eb0  Up About an hour
+e5042851a16f  store        server-host1  1/1        514e6e97294d  Up About an hour
+b1603e984e1e  store        server-host2  1/1        1f22ed5595ae  Up About an hour
+4c8fddc79b43  store        server-host3  1/1        98ea6278baac  Up About an hour
+505da008b59c  mds          server-host1  1/1        37c05bbb39af  Up About an hour         
+e7bfb934182b  mds          server-host2  1/1        044b56281928  Up About an hour         
+1b322781339c  mds          server-host3  1/1        b00481b9872d  Up About an hour         
+b576046290c3  executor     server-host1  1/1        041e6573ae6e  Up About an hour
 ```
 
 * 若想查看其余信息，如监听端口、日志目录、数据目录等，可添加 `-v` 参数
@@ -191,7 +197,7 @@ ed4533e903d9  metaserver  server-host3  1/1       a35c30e3143d  Up 45 hours
 第 8 步：验证集群健康状态
 ---
 
-集群服务正常运行，并不意味着集群的健康，所以我们在每一个容器内内置了 `curvefs_tool` 工具。
+集群服务正常运行，并不意味着集群的健康，所以我们在每一个容器内内置了 `dingo` 工具。
 该工具不仅可以查询集群的健康状态，还提供了许多其他特性，如显示各组件详细状态、创建/删除文件系统等。
 
 首先，我们需要进入任意一个服务容器内（服务 ID 可通过 `dingoadm status` 查看）：
@@ -202,7 +208,7 @@ $ dingoadm enter <Id>
 
 在该容器内执行以下命令查看：
 ```shell
-$ curvefs_tool status
+$ dingo status
 ```
 
 如果集群健康，在输出的最后会出现 `cluster is healthy` 的字样。

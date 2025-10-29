@@ -20,41 +20,52 @@
 ```yaml
 kind: dingofs
 global:
-  container_image: dingodatabase/dingofs:latest
-  data_dir: /home/dingofs/data/${service_role}
-  log_dir: /home/dingofs/logs/${service_role}
+  log_dir: ${home}/dingofs/logs/${service_role}
+  data_dir: ${home}/dingofs/data/${service_role}
+  raft_dir: ${home}/dingofs/raft/${service_role}
+  default_replica_num: 3
+  variable:
+    home: /tmp
+    machine1: server-host1
+    machine2: server-host2
+    machine3: server-host3
 
-etcd_services:
+coordinator_services:
   config:
-    listen.ip: ${service_host}
-    listen.port: 2380
-    listen.client_port: 2379
+    container_image: dingodatabase/dingo-store:latest
+    server.port: 6500
+    raft.port: 7500
   deploy:
-    - host: server-host1
-    - host: server-host2
-    - host: server-host3
+    - host: ${machine1}
+    - host: ${machine2}
+    - host: ${machine3}
+
+store_services:
+  config:
+    container_image: dingodatabase/dingo-store:latest
+    server.port: 6600
+    raft.port: 7600
+  deploy:
+    - host: ${machine1}
+    - host: ${machine2}
+    - host: ${machine3}
 
 mds_services:
   config:
-    listen.ip: ${service_host}
-    listen.port: 6700
-    listen.dummy_port: 7700
+    container_image: dingodatabase/dingofs:latest
+    server.port: 6900
   deploy:
-    - host: server-host1
-    - host: server-host2
-    - host: server-host3
+    - host: ${machine1}
+    - host: ${machine2} 
+    - host: ${machine3}
 
-metaserver_services:
+executor_services:
   config:
-    listen.ip: ${service_host}
-    listen.port: 6800
-    metaserver.loglevel: 0
+    container_image: dingodatabase/dingo:latest
+    port: 8765
+    mysqlPort: 3307
   deploy:
-    - host: server-host1
-    - host: server-host2
-    - host: server-host3
-      config:
-        metaserver.loglevel: 3
+    - host: ${machine1}
 ```
 
 特性
@@ -75,7 +86,7 @@ metaserver_services:
 
 配置优先级为：`实例配置` > `服务配置` > `全局配置`。
 
-<img src="image/topology_level2.jpg" style="zoom: 40%">
+<img src="image/topology_config.png" style="zoom: 30%">
 
 #### 示例：使用配置层级简化拓扑文件
 
@@ -87,19 +98,19 @@ mds_services:
   deploy:
     - host: server-host1
       config:
-        leader.electionTimeoutMs: 3
+        mds_log_level: DEBUG
     - host: server-host2
       config:
-        leader.electionTimeoutMs: 3
+        mds_log_level: DEBUG
     - host: server-host3
       config:
-        leader.electionTimeoutMs: 3
+        mds_log_level: DEBUG
 ```
 
 ```yaml
 mds_services:
   config:
-    leader.electionTimeoutMs: 3
+    mds_log_level: DEBUG
   deploy:
     - host: server-host1
     - host: server-host2
@@ -111,14 +122,18 @@ mds_services:
 为减少重复配置、精简拓扑文件，我们内置了以下变量，
 这些变量在不同的上下文中具备不同的值，可用于拓扑文件配置的填写：
 
-| 变量名                         | 说明                                                                                                                                                                                                                                        | 示例                                                        |
-| :---                           | :---                                                                                                                                                                                                                                        | :---                                                        |
-| `${service_host}`              | 服务主机地址。在不同的主机上部署服务时该变量具备不同的值，如在主机 `server-host1` 上部署服务时，该变量值为主机 `server-host1` 对应的地址，即 `10.0.1.1`，在主机 `server-host2` 上部署服务时，则该变量值为 `10.0.1.2`，详见[主机模块](hosts) | `10.0.1.1`                                                  |
-| `${service_role}`              | 服务角色名。在部署不同类型的服务时，具备不同的角色名，如在部署 etcd 服务时，该变量值为 etcd，而在部署 mds 服务时，则该变量值为 mds                                                                                                          | `etcd`、`mds`、`chunkserver`、`snapshotclone`、`metaserver` |
-| `${service_host_sequence}`     | 服务主机序列号。部署同类型服务时，根据 `deploy` 列表，在第一台主机上部署服务时，该序列号为 0，在第二台主机上部署服务时，该序列号为 1，依此类推                                                                                              | `0`、`1`、`2`                                               |
-| `${service_replicas_sequence}` | 服务副本序列号。在将同一类型的服务在同一主机上部署多个副本实例时，部署第一个副本时，该序列号为 0，部署第二个副本时，该序列号为 1，依此类推                                                                                                  | `0`、`1`、`2`                                               |
-| `${format_replicas_sequence}`  | 格式化后的服务副本序列号。其值等同于 `${service_replicas_sequence}` 变量，但是该序列号加了前置 0                                                                                                                                            | `00`、`01`、`02`                                            |
-| `${random_uuid}`               | 随机 UUID                                                                                                                                                                                                                                   | `6fa8f01c411d7655d0354125c36847bb`                          |
+
+
+| 变量名                         | 说明                                                         | 示例                                      |
+| :----------------------------- | :----------------------------------------------------------- | :---------------------------------------- |
+| `${service_host}`              | 服务主机地址。在不同的主机上部署服务时该变量具备不同的值，如在主机 `server-host1` 上部署服务时，该变量值为主机 `server-host1` 对应的地址，即 `10.0.1.1`，在主机 `server-host2` 上部署服务时，则该变量值为 `10.0.1.2`，详见[主机模块](hosts) | `10.0.1.1`                                |
+| `${service_role}`              | 服务角色名。在部署不同类型的服务时，具备不同的角色名，如在部署mds 服务时，该变量值为 mds，而在部署 store 服务时，则该变量值为 store | `coordinator` 、`store`,`mds`、`executor` |
+| `${service_host_sequence}`     | 服务主机序列号。部署同类型服务时，根据 `deploy` 列表，在第一台主机上部署服务时，该序列号为 0，在第二台主机上部署服务时，该序列号为 1，依此类推 | `0`、`1`、`2`                             |
+| `${service_replicas_sequence}` | 服务副本序列号。在将同一类型的服务在同一主机上部署多个副本实例时，部署第一个副本时，该序列号为 0，部署第二个副本时，该序列号为 1，依此类推 | `0`、`1`、`2`                             |
+| `${format_replicas_sequence}`  | 格式化后的服务副本序列号。其值等同于 `${service_replicas_sequence}` 变量，但是该序列号加了前置 0 | `00`、`01`、`02`                          |
+| `${random_uuid}`               | 随机 UUID                                                    | `6fa8f01c411d7655d0354125c36847bb`        |
+
+
 
 当前，除了内置变量外，用户也可以自定义变量, 在 `variable` 区块添加相应变量即可：
 
@@ -133,10 +148,10 @@ global:
 
 > 我们假定 server-host{1,2,3} 对应的地址分别为 10.0.1.{1,2,3}，并已通过[主机模块][hosts]提交
 
-#### 示例 1：在每台主机上部署一个 etcd 实例
+#### 示例 1：在每台主机上部署一个 mds 实例
 
 ```shell
-etcd_services:
+mds_services:
   config:
   deploy:
     - host: server-host1
@@ -151,7 +166,7 @@ etcd_services:
 ```
 
 ```yaml
-etcd_services:
+mds_services:
   config:
     listen.ip: ${service_host}
   deploy:
@@ -160,29 +175,29 @@ etcd_services:
     - host: server-host3
 ```
 
-#### 示例 2：在同一台主机上部署多个 chunkserver 实例
+#### 示例 2：在同一台主机上部署多个 mds 实例
 
 ```yaml
-chunkserver_services:
+mds_services:
   config:
-    listen.ip: 10.0.1.1
+    mds_log_level: DEBUG
   deploy:
     - host: serevr-host1
       config:
-        listen.port: 8200
+        server.port: 6900
     - host: serevr-host2
       config:
-        listen.port: 8201
+        server.port: 6901
     - host: server-host3
       config:
-        listen.port: 8202
+        server.port: 6902
 ```
 
 ```yaml
 chunkserver_services:
   config:
-    listen.ip: 10.0.1.1
-    listen.port: 820${service_host_sequence}
+    mds_log_level: DEBUG
+    server.port: 690${service_host_sequence}
   deploy:
     - host: serevr-host1
     - host: serevr-host2
@@ -192,7 +207,7 @@ chunkserver_services:
 #### 示例 3：自定义变量
 
 ```yaml
-etcd_services:
+store_services:
   deploy:
    - host: server-host1
    - host: server-host2
@@ -212,7 +227,7 @@ global:
     machine2: server-host2
     machine3: server-host3
 
-etcd_services:
+store_services:
   deploy:
     - host: ${machine1}
     - host: ${machine2}
@@ -230,14 +245,14 @@ mds_services:
 
 > :bulb: **提醒：**
 >
-> 这里的replicas不代表存储池的副本数，而是表示该节点上部署的同类进程的数量，比如chunkserver进程数量。
+> 这里的replicas不代表存储池的副本数，而是表示该节点上部署的同类进程的数量，比如mds进程数量。
 
 当我们需要在单台机器上部署多个同一类型的服务实例时，可利用 `replicas` 复制服务特性来简化我们的拓扑文件：
 
 ```yaml
-chunkserver_services:
+mds_services:
   config:
-    listen.port: 820${service_host_sequence}
+    server.port: 690${service_host_sequence}
   deploy:
     - host: server-host1
     - host: server-host1
@@ -245,9 +260,9 @@ chunkserver_services:
 ```
 
 ```yaml
-chunkserver_services:
+mds_services:
   config:
-    listen.port: 820${service_replicas_sequence}
+    server.port: 690${service_replicas_sequence}
   deploy:
     - host: server-host1
       replicas: 3
@@ -259,34 +274,50 @@ chunkserver_services:
 DingoFS 集群拓扑
 ---
 
-DingoFS 集群拓扑文件由以下 4 个区块组成：
+DingoFS 集群拓扑文件由以下 5 个区块组成：
 
-| 区块                | 说明                | 服务简介                                                                                                                |
-| :---                | :---                | :---                                                                                                                    |
-| global              | 全局配置            |                                                                                                                         |
-| etcd_services       | etcd 服务区块       | 用于存储元数据                                                                                                          |
-| mds_services        | mds 服务区块        | 元数据管理服务 |
-| metaserver_services | metaserver 服务区块 | 分布式元数据管理系统。为客户端提供元数据服务                                                                            |
+
+
+| 区块                 | 说明                 | 服务简介                                     |
+| :------------------- | :------------------- | :------------------------------------------- |
+| global               | 全局配置             |                                              |
+| coordinator_services | coordinator 服务区块 | 用于存储元数据                               |
+| store_services       | store 服务区块       | 用于存储元数据                               |
+| mds_services         | mds 服务区块         | 分布式元数据管理系统，为客户端提供元数据服务 |
+| executor_services    | executor 服务区块    | 调度store服务的GC                            |
+
+
 
 ### 示例
 
 ```yaml
 kind: dingofs
 global:
-  container_image: dingodatabase/dingofs:latest
   log_dir: ${home}/dingofs/logs/${service_role}
   data_dir: ${home}/dingofs/data/${service_role}
+  raft_dir: ${home}/dingofs/raft/${service_role}
+  default_replica_num: 3
   variable:
     home: /tmp
     machine1: server-host1
     machine2: server-host2
     machine3: server-host3
 
-etcd_services:
+coordinator_services:
   config:
-    listen.ip: ${service_host}
-    listen.port: 2380
-    listen.client_port: 2379
+    container_image: dingodatabase/dingo-store:latest
+    server.port: 6500
+    raft.port: 7500
+  deploy:
+    - host: ${machine1}
+    - host: ${machine2}
+    - host: ${machine3}
+
+store_services:
+  config:
+    container_image: dingodatabase/dingo-store:latest
+    server.port: 6600
+    raft.port: 7600
   deploy:
     - host: ${machine1}
     - host: ${machine2}
@@ -294,26 +325,20 @@ etcd_services:
 
 mds_services:
   config:
-    listen.ip: ${service_host}
-    listen.port: 6700
-    listen.dummy_port: 7700
+    container_image: dingodatabase/dingofs:latest
+    server.port: 6900
   deploy:
     - host: ${machine1}
-    - host: ${machine2}
+    - host: ${machine2} 
     - host: ${machine3}
 
-metaserver_services:
+executor_services:
   config:
-    listen.ip: ${service_host}
-    listen.port: 6800
-    listen.external_port: 7800
-    metaserver.loglevel: 0
+    container_image: dingodatabase/dingo:latest
+    port: 8765
+    mysqlPort: 3307
   deploy:
     - host: ${machine1}
-    - host: ${machine2}
-    - host: ${machine3}
-      config:
-        metaserver.loglevel: 3
 ```
 
 为了方便用户准备拓扑文件，我们根据常见的场景，给用户准备了不同的拓扑文件模板。
@@ -349,14 +374,16 @@ metaserver_services:
 
 所有未在拓扑文件上出现的配置项，我们都将使用默认配置值，你可以通过点击以下连接来查看各服务配置项及相关默认值：
 
-* [etcd.conf][dingofs-etcd-conf]
+* [coordinator.conf][dingo-coordinator-conf]
+* [store.conf][dingo-store-conf]
 * [mds.conf][dingofs-mds-conf]
-* [metaserver.conf][dingofs-metaserver-conf]
+* [executor.yaml][dingo-executor-conf]
 
 [hosts]: https://github.com/dingodb/dingoadm/wiki/hosts
 [dingofs-stand-alone-topology]: https://github.com/dingodb/dingoadm/blob/master/configs/fs/stand-alone/topology.yaml
 [dingofs-cluster-topology]: https://github.com/dingodb/dingoadm/blob/master/configs/fs/cluster/topology.yaml
 [dingofs-dockerhub]: https://hub.docker.com/r/dingodatabase/dingofs/tags
-[dingofs-etcd-conf]: https://github.com/dingodb/dingofs/blob/main/curvefs/conf/etcd.conf
-[dingofs-mds-conf]: https://github.com/dingodb/dingofs/blob/main/curvefs/conf/mds.conf
-[dingofs-metaserver-conf]: https://github.com/dingodb/dingofs/blob/main/curvefs/conf/metaserver.conf
+[dingo-coordinator-conf]: https://github.com/dingodb/dingo-store/blob/main/conf/coordinator.template.yaml
+[dingo-store-conf]: https://github.com/dingodb/dingo-store/blob/main/conf/store.template.yaml
+[dingofs-mds-conf]: https://github.com/dingodb/dingofs/blob/main/conf/mds.template.conf
+[dingo-executor-conf]: https://github.com/dingodb/dingo/blob/develop/dingo-dist/conf/executor.yaml
