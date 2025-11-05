@@ -19,7 +19,6 @@ DingoAdm 常见运维操作
 * [清理集群](#清理集群)
 * [查看客户端状态](#查看客户端状态)
 * [进入客户端容器](#进入客户端容器)
-* [获得 Curve 团队技术支持](#获得-curve-团队技术支持)
 
 查看集群列表
 ---
@@ -149,7 +148,7 @@ DingoAdm 默认会显示服务 ID、服务角色、主机名、已部署的复�
 Get Service Status: [OK]
 
 cluster name      : my-cluster
-cluster kind      : curvebs
+cluster kind      : dingobs
 cluster mds addr  : 10.0.1.1:6666,10.0.1.2:6666,10.0.1.3:6666
 cluster mds leader: 10.0.1.1:6666 / 505da008b59c
 
@@ -324,14 +323,14 @@ $ dingoadm enter <id>
 > DingoAdm 默认进入该服务的根目录，服务根目录包含了服务所需的所有文件，其目录结构如下：
 >
 > ```shell
-> /curvefs/mds  # 服务根目录
+> /dingofs/mds  # 服务根目录
 > |-- conf      # 配置目录
 > |   `-- mds.conf
 > |-- data      # 数据目录
 > |-- logs      # 日志目录
-> |   `-- curvefs-mds.log.INFO.20220120-142115.6
+> |   `-- dingofs-mds.log.INFO.20220120-142115.6
 > `-- sbin      # 二进制目录
->     `-- curvefs-mds
+>     `-- dingofs-mds
 > ```
 
 清理集群
@@ -387,9 +386,9 @@ Get Client Status: [OK]
 
 Id            Kind     Host          Container Id  Status       Aux Info
 --            ----     ----          ------------  ------       --------
-362d538778ad  curvebs  server-host1  cfa00fd01ae8  Up 36 hours  {"user":"curve","volume":"/test1"}
-b0d56cfaad14  curvebs  server-host2  c0301eff2af0  Up 36 hours  {"user":"curve","volume":"/test2"}
-c700e1f6acab  curvebs  server-host3  52554173a54f  Up 36 hours  {"user":"curve","volume":"/test3"}
+362d538778ad  dingofs  server-host1  cfa00fd01ae8  Up 36 hours  {"user":"dingo","volume":"/test1"}
+b0d56cfaad14  dingofs  server-host2  c0301eff2af0  Up 36 hours  {"user":"dingo","volume":"/test2"}
+c700e1f6acab  dingofs  server-host3  52554173a54f  Up 36 hours  {"user":"dingo","volume":"/test3"}
 ```
 
 进入客户端容器
@@ -408,34 +407,15 @@ $ dingoadm client <id>
 > DingoAdm 默认进入该客户端的根目录，客户端根目录包含了服务所需的所有文件，其目录结构如下：
 >
 > ```shell
-> /curvefs/client  # 服务根目录
+> /dingofs/client  # 服务根目录
 > |-- conf      # 配置目录
 > |   `-- client.conf
 > |-- data      # 数据目录
 > |-- logs      # 日志目录
-> |   `-- curvefs-client.log.INFO.20220120-142115.6
+> |   `-- dingofs-client.log.INFO.20220120-142115.6
 > `-- sbin      # 二进制目录
->     `-- curve-fuse
+>     `-- dingo-fuse
 > ```
 
-
-获得 Curve 团队技术支持
----
-
-当你的服务遇到异常，需要 Curve 团队的技术支持时，你可以通过 `support` 命令来将集群的一些必要信息，
-如服务配置和日志进行打包压缩，并上传到 Curve 中心。
-我们保证所有信息都将被加密，并只有你拥有秘钥：
-
-```shell
-$ dingoadm support
-```
-
-你可以通过添加 `--client` 参数指定客户端 ID 来一并上报客户端日志，客户端 ID 可通过 [dingoadm client status](#查看客户端状态) 查看。
-
-#### 示例
-
-```shell
-$ dingoadm support --client 462d538778ad
-```
 
 [replicas]: https://github.com/dingodb/dingoadm/wiki/topology#replicas
